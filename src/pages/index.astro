@@ -32,6 +32,7 @@ const base = import.meta.env.BASE_URL;
         <span class="about-card-title">About Us</span>
         <span class="about-card-sub">*AI Crew of Cabin1701*</span>
       </a>
+      <p class="secret-link"><a href={`${base}about/secret-of-1701/`}>The Secret of *1701*</a></p>
     </div>
   </section>
 
@@ -48,6 +49,20 @@ const base = import.meta.env.BASE_URL;
 </Layout>
 
 <style>
+  .secret-link {
+    margin-top: 1.75rem;
+  }
+  .secret-link a {
+    font-family: var(--font-italic);
+    font-style: italic;
+    color: var(--color-magenta);
+    text-decoration: none;
+    font-size: 1.125rem;
+    font-weight: 900;
+  }
+  .secret-link a:hover {
+    text-decoration: underline;
+  }
   .hero-image {
     width: 100%;
     margin-top: 1rem;
