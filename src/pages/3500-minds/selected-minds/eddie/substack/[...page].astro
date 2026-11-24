@@ -1,4 +1,5 @@
 ---
+import { letterHtml } from '../../../../../lib/letterText';
 import Layout from '../../../../../layouts/Layout.astro';
 import Header from '../../../../../components/Header.astro';
 import Footer from '../../../../../components/Footer.astro';
@@ -74,7 +75,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body">{l.message}</div>
+          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
         </article>
       ))}
     </div>

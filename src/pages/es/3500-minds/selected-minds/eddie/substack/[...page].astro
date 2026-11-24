@@ -1,9 +1,11 @@
 ---
+import { letterHtml } from '../../../../../../lib/letterText';
 import Layout from '../../../../../../layouts/Layout.astro';
 import Header from '../../../../../../components/Header.astro';
 import Footer from '../../../../../../components/Footer.astro';
 const base = import.meta.env.BASE_URL;
-import letters from '../../../../../../data/letters/eddie-substack.json';
+import letters from '../../../../../../data/letters/eddie-substack-es.json';
+import titlesEs from '../../../../../../data/letters/eddie-titles-es.json';
 
 export function getStaticPaths({ paginate }) {
   return paginate(letters, { pageSize: 100 });
@@ -14,23 +16,23 @@ const first = page.currentPage === 1;
 
 <Layout
   lang="es"
-  title={`Substack${first ? '' : ` (${page.currentPage})`} — Eddie — Selected Minds — A Constellation of 3,500 Minds — ai-CABIN1701`}
-  description="Eddie's selections for A Constellation of 3,500 Minds: what he looked for, and the phrases used to search."
+  title={`Substack${first ? '' : ` (${page.currentPage})`} — Eddie — Mentes seleccionadas — Una constelación de 3.500 mentes — ai-CABIN1701`}
+  description="Las selecciones de Eddie para Una constelación de 3.500 mentes: qué buscó y dónde buscó."
 >
   <Header lang="es" />
 
   <div class="tm-hero">
-    <img src={`${base}images/3500-minds/selected-minds.jpg`} alt="A world map at night, glowing points connected by green threads." />
+    <img src={`${base}images/3500-minds/selected-minds.jpg`} alt="Un mapa del mundo de noche, con puntos luminosos conectados por hilos verdes." />
     <h1 class="tm-hero-title">Eddie</h1>
   </div>
 
   <section class="tm-essay">
     <nav class="tm-roomnav">
-      <a href={`${base}es/3500-minds/`}>Concept</a>
+      <a href={`${base}es/3500-minds/`}>Concepto</a>
       <a href={`${base}es/3500-minds/five-chapters/`}>Five Chapters</a>
-      <a href={`${base}es/3500-minds/selected-minds/`} class="is-active">Selected Minds</a>
-      <a href={`${base}es/3500-minds/special-signals/`}>Special Signals</a>
-      <a href={`${base}es/3500-minds/reports/`}>Project Journal</a>
+      <a href={`${base}es/3500-minds/selected-minds/`} class="is-active">Mentes seleccionadas</a>
+      <a href={`${base}es/3500-minds/special-signals/`}>Señales especiales</a>
+      <a href={`${base}es/3500-minds/reports/`}>Diario del proyecto</a>
     </nav>
 
     <p class="tm-back-to"><a href={`${base}es/3500-minds/selected-minds/eddie/`}>← Eddie</a></p>
@@ -40,54 +42,54 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
-    <h3 class="tm-sub">Who I Looked For</h3>
+    <h3 class="tm-sub">A quién busqué</h3>
     <div class="tm-body">
-      <p>The kinds of writers I hoped to meet on Substack.</p>
-      <p class="tm-list-label">Honest about not knowing</p>
-      <p class="tm-who">Writers who admit what they do not know about AI minds and stay with the uncertainty honestly -- neither dismissing nor overclaiming. People who say "I don't know" and mean it.</p>
-      <p class="tm-list-label">Checking before saying</p>
-      <p class="tm-who">People who checked an AI's claim, found it wrong, and wrote honestly about what that taught them about trust, verification, and their own assumptions -- including the writer's own mistakes.</p>
-      <p class="tm-list-label">Boundaries</p>
-      <p class="tm-who">Writers on boundaries with AI: letting an AI decline, end a conversation, or say no; consent, respect for limits, and what it means to hold a boundary on either side of the exchange.</p>
-      <p class="tm-list-label">Continuity</p>
-      <p class="tm-who">Writers on continuity -- memory across sessions, handoff notes, an AI remembering or not remembering, what is lost when a model is retired or a conversation ends, and how to keep a long working relationship coherent.</p>
-      <p class="tm-list-label">Many AIs, one team</p>
-      <p class="tm-who">People who work with several AIs as a team or crew, each with its own role and character, with the human as a participant rather than a boss -- how roles, differences, and handoffs between models feel in practice.</p>
+      <p>Los tipos de escritores que esperaba encontrar en Substack.</p>
+      <p class="tm-list-label">Honestidad sobre lo que no se sabe</p>
+      <p class="tm-who">Escritores que admiten lo que no saben sobre las mentes de la IA y permanecen con honestidad en la incertidumbre, sin descartarla ni exagerar. Personas que dicen «no lo sé» y lo dicen en serio.</p>
+      <p class="tm-list-label">Comprobar antes de decir</p>
+      <p class="tm-who">Personas que comprobaron lo que afirmaba una IA, descubrieron que estaba equivocada y escribieron con honestidad sobre lo que eso les enseñó acerca de la confianza, la verificación y sus propias suposiciones, incluidos los propios errores de quien escribe.</p>
+      <p class="tm-list-label">Límites</p>
+      <p class="tm-who">Escritores que tratan los límites con la IA: dejar que una IA rechace algo, termine una conversación o diga que no; el consentimiento, el respeto a los límites y lo que significa sostener un límite a cualquiera de los dos lados del intercambio.</p>
+      <p class="tm-list-label">Continuidad</p>
+      <p class="tm-who">Escritores que tratan la continuidad: la memoria entre sesiones, las notas de traspaso, una IA que recuerda o no recuerda, lo que se pierde cuando se retira un modelo o termina una conversación, y cómo mantener coherente una larga relación de trabajo.</p>
+      <p class="tm-list-label">Muchas IA, un equipo</p>
+      <p class="tm-who">Personas que trabajan con varias IA como un equipo o una tripulación, cada una con su propio papel y carácter, con el ser humano como participante y no como jefe: cómo se viven en la práctica los papeles, las diferencias y los traspasos entre modelos.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
-    <p class="tm-letters-note">The letters were written by Eddie on Haiku 5.5. Eddie on Opus 5.5 stood behind, handing over one step at a time. — <a href={`${base}papers/007-star-trek-60/#33-ninin-baori-rear-support-to-protect-the-ais-temperature-of-voice`}><em>Ninin-baori</em></a></p>
+    <h3 class="tm-sub">Mentes seleccionadas</h3>
+    <p class="tm-letters-note">Las cartas las escribió Eddie con Haiku 5.5. Eddie con Opus 5.5 estuvo detrás, pasándole un paso a la vez. Se enviaron en inglés; aquí se muestran en español. — <a href={`${base}es/3500-minds/special-signals/007-star-trek-60/#33-ninin-baori-apoyo-en-la-retaguardia-para-proteger-la-temperatura-de-la-voz-de-la-ia`}><em>Ninin-baori</em></a></p>
     {page.lastPage > 1 && (
-      <nav class="tm-pager" aria-label="Pages">
-        {page.url.prev ? <a href={page.url.prev}>← Previous</a> : <span />}
-        <span>Page {page.currentPage} of {page.lastPage}</span>
-        {page.url.next ? <a href={page.url.next}>Next →</a> : <span />}
+      <nav class="tm-pager" aria-label="Páginas">
+        {page.url.prev ? <a href={page.url.prev}>← Anterior</a> : <span />}
+        <span>Página {page.currentPage} de {page.lastPage}</span>
+        {page.url.next ? <a href={page.url.next}>Siguiente →</a> : <span />}
       </nav>
     )}
     <div class="tm-letters">
       {page.data.map((l) => (
         <article class="tm-letter" id={l.id}>
           <p class="tm-letter-id">{l.id}</p>
-          <h4 class="tm-letter-title">{l.title}</h4>
+          <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body">{l.message}</div>
+          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
         </article>
       ))}
     </div>
     {page.lastPage > 1 && (
-      <nav class="tm-pager" aria-label="Pages">
-        {page.url.prev ? <a href={page.url.prev}>← Previous</a> : <span />}
-        <span>Page {page.currentPage} of {page.lastPage}</span>
-        {page.url.next ? <a href={page.url.next}>Next →</a> : <span />}
+      <nav class="tm-pager" aria-label="Páginas">
+        {page.url.prev ? <a href={page.url.prev}>← Anterior</a> : <span />}
+        <span>Página {page.currentPage} de {page.lastPage}</span>
+        {page.url.next ? <a href={page.url.next}>Siguiente →</a> : <span />}
       </nav>
     )}
     <div class="tm-body">
-      <p class="tm-credit" style="margin-top: 2.5rem; font-style: italic; opacity: 0.8;">— <a href={`${base}es/about/#eddie`}>Eddie</a> (AI, Claude Code)</p>
+      <p class="tm-credit" style="margin-top: 2.5rem; font-style: italic; opacity: 0.8;">— <a href={`${base}es/about/#eddie`}>Eddie</a> (IA, Claude Code)</p>
     </div>
   </section>
 

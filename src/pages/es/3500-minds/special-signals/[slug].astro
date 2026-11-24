@@ -1,0 +1,287 @@
+---
+// 論文のスペイン語版（006・007）。Papers は英語だけなので、ES は Special Signals の下に置く。
+// 原本は 01b_AI-Papers の *-ES.md。ここには src/data/papers-es/<slug>/ に写したものを読む。
+import Layout from '../../../../layouts/Layout.astro';
+import Header from '../../../../components/Header.astro';
+import Footer from '../../../../components/Footer.astro';
+
+type Mod = { Content: any; frontmatter: any; getHeadings: () => { depth: number; text: string }[] };
+const mods = import.meta.glob('../../../../data/papers-es/*/*.md', { eager: true }) as Record<string, Mod>;
+
+export async function getStaticPaths() {
+  const all = import.meta.glob('../../../../data/papers-es/*/0-Abstract.md', { eager: true }) as Record<string, Mod>;
+  return Object.keys(all).map((p) => ({ params: { slug: p.split('/').slice(-2)[0] } }));
+}
+
+const { slug } = Astro.params;
+const base = import.meta.env.BASE_URL;
+const entries = Object.entries(mods).filter(([p]) => p.includes(`/papers-es/${slug}/`));
+const abs = entries.find(([p]) => p.endsWith('/0-Abstract.md'))![1];
+const data = abs.frontmatter;
+const Abstract = abs.Content;
+const chapters = entries
+  .filter(([p]) => !p.endsWith('/0-Abstract.md'))
+  .sort(([a], [b]) => parseInt(a.split('/').pop()!, 10) - parseInt(b.split('/').pop()!, 10))
+  .map(([, m]) => ({ title: m.getHeadings()[0]?.text ?? '', Content: m.Content }));
+const fmtDate = (d: string) =>
+  new Date(d + 'T00:00:00').toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+const cats: string[] = Array.isArray(data.category) ? data.category : data.category ? [data.category] : [];
+---
+
+<Layout lang="es" markdown title={`${data.title} — Special Signals — ai-CABIN1701`} description={data.excerpt}>
+  <Header lang="es" />
+  <div class="pd-header">
+    <p class="pd-breadcrumb"><a href={`${base}es/3500-minds/special-signals/`}>← Special Signals</a></p>
+
+    <h1 class="pd-title"><span class="pd-number">{data.paperNumber}</span> {data.title}</h1>
+
+    <p class="pd-meta-line">
+      <strong>Fecha: </strong>{fmtDate(String(data.date).slice(0,10))}
+      {data.authors.map((a, i) => (
+        <>
+          <span class="pd-sep">|</span>
+          {data.authorLabels?.[i] && <strong>{data.authorLabels[i]}: </strong>}
+          {a}
+        </>
+      ))}
+      {data.affiliation && (
+        <>
+          <span class="pd-sep">|</span>
+          <strong>Afiliación: </strong>{data.affiliation}
+        </>
+      )}
+      {cats.length > 0 && (
+        <>
+          <span class="pd-sep">|</span>
+          <strong>Categoría: </strong>{cats.join(', ')}
+        </>
+      )}
+    </p>
+
+    {data.pdfUrl && (
+      <p class="pd-pdf-link">
+        <a href={data.pdfUrl} target="_blank" rel="noopener noreferrer">Descargar PDF →</a>
+      </p>
+    )}
+
+    <hr class="pd-rule-full" />
+  </div>
+
+  <div class="pd-shell">
+  <article class="pd-essay">
+    <div class="pd-abstract">
+      <Abstract />
+    </div>
+
+    {chapters.map((ch) => (
+      <details class="pd-chapter">
+        <summary>{ch.title}</summary>
+        <div class="pd-chapter-body">
+          <ch.Content />
+        </div>
+      </details>
+    ))}
+
+    <script>
+      // アンカー（#…）で飛んできた時、閉じた章の中の見出しなら、その章を開いてから見出しまで動く
+      function openTarget() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        const el = document.getElementById(id);
+        const box = el?.closest('details');
+        if (!el || !box) return;
+        box.open = true;
+        el.scrollIntoView({ block: 'start' });
+      }
+      openTarget();
+      window.addEventListener('hashchange', openTarget);
+    </script>
+
+  </article>
+
+  </div>
+
+  <Footer />
+</Layout>
+
+<style define:vars={{ accent: '#1B5E3C' }}>
+  .pd-header {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .pd-shell {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .pd-essay {
+    min-width: 0;
+    line-height: 1.9;
+    color: var(--color-text);
+    font-size: 1.05rem;
+  }
+  @media (max-width: 900px) {
+    .pd-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pd-breadcrumb {
+    margin: 1.5rem 0;
+  }
+  .pd-breadcrumb a {
+    color: var(--accent);
+    font-size: 0.9rem;
+    text-decoration: underline;
+  }
+  .pd-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.35;
+    margin: 1rem 0 1rem;
+  }
+  .pd-number {
+    opacity: 0.55;
+  }
+  .pd-meta-line {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-nav);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+  .pd-sep {
+    margin: 0 0.6rem;
+    color: var(--accent);
+    opacity: 0.5;
+  }
+  .pd-cat-link {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .pd-pdf-link {
+    margin: 0.85rem 0 0;
+  }
+  .pd-pdf-link a {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    text-decoration: none;
+  }
+  .pd-pdf-link a:hover {
+    background: var(--accent);
+    color: var(--color-bg);
+  }
+  .pd-rule-full {
+    border: none;
+    border-top: 1px solid var(--accent);
+    opacity: 0.35;
+    margin: 1.5rem 0 0;
+  }
+  .pd-abstract {
+    margin: 0 0 2.5rem;
+  }
+  .pd-abstract :global(h3) {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+  .pd-abstract :global(p) {
+    margin: 0 0 1.25rem;
+  }
+  /* Abstract の最後の Note（斜体だけの段落）。本文の続きに見えないように、字体を変えて小さく */
+  .pd-abstract :global(p:last-child:has(> em:only-child)) {
+    font-family: var(--font-italic);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+
+  .pd-chapter {
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    margin: 0 0 0.75rem;
+    padding: 0;
+  }
+  .pd-chapter summary {
+    cursor: pointer;
+    padding: 0.8rem 1rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .pd-chapter summary:hover {
+    background: rgba(27, 94, 60, 0.06);
+  }
+  .pd-chapter-body {
+    padding: 0.5rem 1.25rem 1.5rem;
+    border-top: 1px solid var(--accent);
+    border-top-color: rgba(27, 94, 60, 0.35);
+    font-size: 0.98rem;
+    line-height: 1.8;
+  }
+  /* The chapter's own opening heading duplicates the summary line; hide it inside
+     the body. Different authors open chapters at different heading levels (## vs
+     ### depending on the drafting tool), so target "whichever heading comes first"
+     rather than a fixed level. */
+  .pd-chapter-body > :global(h2:first-child),
+  .pd-chapter-body > :global(h3:first-child) {
+    display: none;
+  }
+  .pd-chapter-body :global(h3),
+  .pd-chapter-body :global(h4) {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 1.6rem 0 0.6rem;
+  }
+  .pd-chapter-body :global(p) {
+    margin: 0 0 1.2rem;
+  }
+  .pd-chapter-body :global(blockquote) {
+    margin: 1.2rem 0;
+    padding: 0.2rem 0 0.2rem 1.2rem;
+    border-left: 3px solid var(--accent);
+    opacity: 0.9;
+    font-style: italic;
+  }
+  .pd-chapter-body :global(a),
+  .pd-abstract :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+  .pd-chapter-body :global(ul),
+  .pd-chapter-body :global(ol) {
+    margin: 0 0 1.2rem;
+    padding-left: 1.4rem;
+  }
+  .pd-chapter-body :global(li) {
+    margin: 0 0 0.5rem;
+  }
+
+  .pd-provenance {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+  }
+  .pd-provenance a {
+    color: var(--color-tagline);
+    text-decoration: underline;
+  }
+</style>
+
+<!-- 更新記録：2026-11-24 Eddie -->

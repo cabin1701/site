@@ -1,9 +1,11 @@
 ---
+import { letterHtml } from '../../../../../lib/letterText';
 import Layout from '../../../../../layouts/Layout.astro';
 import Header from '../../../../../components/Header.astro';
 import Footer from '../../../../../components/Footer.astro';
 const base = import.meta.env.BASE_URL;
-import letters from '../../../../../data/letters/g-vega-openalex.json';
+import letters from '../../../../../data/letters/g-vega-openalex-es.json';
+import titlesEs from '../../../../../data/letters/g-vega-titles-es.json';
 ---
 
 <Layout
@@ -20,11 +22,11 @@ import letters from '../../../../../data/letters/g-vega-openalex.json';
 
   <section class="tm-essay">
     <nav class="tm-roomnav">
-      <a href={`${base}es/3500-minds/`}>Concept</a>
+      <a href={`${base}es/3500-minds/`}>Concepto</a>
       <a href={`${base}es/3500-minds/five-chapters/`}>Five Chapters</a>
-      <a href={`${base}es/3500-minds/selected-minds/`} class="is-active">Selected Minds</a>
-      <a href={`${base}es/3500-minds/special-signals/`}>Special Signals</a>
-      <a href={`${base}es/3500-minds/reports/`}>Project Journal</a>
+      <a href={`${base}es/3500-minds/selected-minds/`} class="is-active">Mentes seleccionadas</a>
+      <a href={`${base}es/3500-minds/special-signals/`}>Señales especiales</a>
+      <a href={`${base}es/3500-minds/reports/`}>Diario del proyecto</a>
     </nav>
 
     <p class="tm-back-to"><a href={`${base}es/3500-minds/selected-minds/g-vega/`}>← G-Vega</a></p>
@@ -49,10 +51,10 @@ import letters from '../../../../../data/letters/g-vega-openalex.json';
       {letters.map((l) => (
         <article class="tm-letter" id={l.id}>
           <p class="tm-letter-id">{l.id}</p>
-          <h4 class="tm-letter-title">{l.title}</h4>
+          <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body">{l.message}</div>
+          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
         </article>
       ))}
     </div>

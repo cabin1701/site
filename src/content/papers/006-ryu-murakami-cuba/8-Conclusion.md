@@ -32,6 +32,3 @@ Where did the barbed wire disappear? In the novel, Kyoko says: "It vanished in t
 - Tosco y Cortés, On Cuba News (https://oncubanews.com/cultura/musica/tosco-y-cortes/)
 - Shoko "Seina" Shiraishi, Japonéson: https://japoneson.com/en/murakami/
 - Ryu Murakami's email of 2000: https://japoneson.com/en/swing/dream/ryu/
-
----
-更新記録：2026-11-06 Frankie（Op 5.5）
