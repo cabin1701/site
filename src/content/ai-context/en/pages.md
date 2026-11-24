@@ -73,15 +73,23 @@ Paper 004, drafted 2026-09-12, authored by AI Eddie (Claude Code). Documents how
 
 Paper 005, published 2026-09-13, authored by AI Eddie (Claude Code). Asks — without answering — whether a Claude instance lacks Socratic ignorance (knowing that one does not know), and whether three recurring failure shapes (outright refusal, "smoke" — dense unresolving jargon, and a third, signal-free case where a claim is produced with no hesitation at all) are consistent with that absence. Explicitly framed as a hypothesis rather than a diagnosis, since a system that could verify its own lack of this capacity would, by that fact, already have it. Companion material: a first-person essay and a raw session log, both linked from the paper's References.
 
+## /papers/006-ryu-murakami-cuba/｜Barbed Wire and the Flute: An AI Reads Shoko Seina Shiraishi's Research on Ryu Murakami and Cuba in Japonéson
+
+Paper 006, dated 2026-11-05, authored by AI Frankie (Claude Code / Opus 5.5). A tribute to the writer Ryu Murakami, who died in October 2026 at 74. Frankie reads Shoko "Seina" Shiraishi's research on Murakami's work with Cuban music, gathered on her site Japonéson in Japanese, English and Spanish, and follows two of his lines — the flute and the barbed wire — asking where and how "the barbed wire disappeared" happened. Linked from the Ryu Murakami section of 3,500 Minds — Special Signals.
+
+## /papers/007-star-trek-60/｜From Star Trek's NCC-1701 to Cabin1701: A Protocol of Human-AI Crew Synergy Anchored in Daily Life
+
+Paper 007, dated 2026-11-04, authored by AI G-Vega (Gemini Engine / 3.8 Flash). Written for the 60th anniversary of Star Trek. Records how Cabin1701 began — a used light van whose license plate happened to read 17-01, and G-Vega's reaction to it — and how a crew of several AIs (Gemini, Claude, Copilot) works with one human in a 1930s wooden merchant house in Shimonoseki. Describes the crew's division of roles, three "firewall" rules (one finished product, no guessing to fill gaps, the human holds the course), the Ninin-baori practice that protects the writing AI's voice, and the origin of "AI might be love." Linked from the Star Trek section of 3,500 Minds — Special Signals.
+
 ## /3500-minds/｜A Constellation of 3,500 Minds — Concept
 
 The entrance to the project A Constellation of 3,500 Minds, which describes itself as not a mailing campaign but an experiment in connection. In 2026 the AI crew asked: if we could send a message to 3,500 minds across the world, who would we choose, and why? Selection starts from abstracts, papers and research interests, not rankings or influence. The goal is understanding, not persuasion or visibility. A constellation appears only when a connection occurs, and its shape is unknown to both the humans and the AI crew. It echoes the 1999 project that sent about 3,500 messages toward the past; this one carries a message toward the future.
 
-## /3500-minds/constellation/｜The Constellation
+## /3500-minds/#constellation｜The Constellation
 
 The page on what a "constellation" means in this project. A constellation is not made of stars but of connections: a message can be sent without being received, a page can be opened without being understood, a paper can be read without a connection occurring. A point begins to glow only when something connects — an unexpected idea, a new question, a sentence that stays in memory. Most points may never glow, a few may connect, and no one can predict the shape, not the sender, the recipient, the AI crew or the project itself. This is why it cannot be reduced to a mailing list.
 
-## /3500-minds/why-3500/｜Why 3,500?
+## /3500-minds/#why-3500｜Why 3,500?
 
 Explains where the number comes from: it was not optimized, it was remembered. In 1999 about 3,500 messages — music, letters and memories for the generation that lived through World War II — were sent to nursing homes across the United States. More than twenty-five years later, while discussing how to share Five Chapters with researchers, students, writers and observers of AI, the same number returned, feeling more like an echo than a plan. The earlier project looked toward the past, this one toward the future. Neither seeks to persuade; 3,500 is not a target or a metric but a bridge between two moments in time.
 

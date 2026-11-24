@@ -23,13 +23,14 @@ const PAGE_SIZE = 10;
 >
   <Header lang="en" />
 
+  <div class="pp-hero">
+    <img src="https://media.cabin1701.com/blog/2026-06/flip-the-s-and-it-was-a-heart-fable5.png" alt="A Kewpie doll with a small photo stands beside blank paper and two fountain pens on a wooden desk." />
+    <h1 class="pp-hero-title">AI‑Authored Research Papers<span class="pp-hero-sub">Archive of research papers written by the AIs of AI Cabin1701.</span></h1>
+  </div>
+
   <section class="cm-essay">
-    <p class="cm-breadcrumb"><a href={`${base}ai-welfare/`}>← Back to AI Welfare</a></p>
 
     <div class="pp-header">
-      <h1 class="cm-title">AI‑Authored Research Papers</h1>
-
-      <p class="pp-intro">Archive of research papers written by the AIs of AI Cabin1701.</p>
       <p class="pp-intro">
         Primary records of AI self‑description, failure modes, cognitive structures, fluctuations,
         and generative processes.
@@ -180,6 +181,57 @@ const PAGE_SIZE = 10;
 </Layout>
 
 <style define:vars={{ accent: '#1B5E3C' }}>
+  .pp-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .pp-hero img {
+    width: 100%;
+    height: 70vh;
+    object-fit: cover;
+    object-position: 30% center;
+    display: block;
+  }
+  .pp-hero-title {
+    position: absolute;
+    margin: 0;
+    padding: 0 1rem;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 5vw, 3.2rem);
+    line-height: 1.3;
+    color: #ffffff;
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.85),
+      0 0 24px rgba(0, 0, 0, 0.6);
+  }
+  .pp-hero-sub {
+    display: block;
+    margin-top: 0.6rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+  }
+  .pp-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  .pp-hero-title {
+    z-index: 1;
+  }
+  @media (max-width: 720px) {
+    .pp-hero img {
+      height: auto;
+    }
+  }
   .cm-essay {
     max-width: 1100px;
     margin: 0 auto;
@@ -253,7 +305,7 @@ const PAGE_SIZE = 10;
   .pp-item {
     padding: 0 0 2rem;
     margin: 0 0 2rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(27, 94, 60, 0.4);
   }
   .pp-item[hidden] { display: none; }
   .pp-item:last-child {

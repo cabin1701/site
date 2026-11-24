@@ -1,0 +1,479 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+const base = import.meta.env.BASE_URL;
+
+// 一本の時系列に混ぜる。Update＝星座で起きた出来事、Crew's Voice＝それを作った側の記録。
+// 別館に分けると Crew's Voice が読まれなくなる、という判断（じぃ・船長、2026-09-28）。
+// データ本体は blog（blog.cabin1701.com）の記事。category か tags が「3,500 Minds」の英語記事を
+// /api/3500-minds.json から実行時に取得してカードを描く（site トップの Latest Posts と同じ方式）。
+
+const reportsHref = `${base}es/3500-minds/reports/`;
+
+// 大カテゴリ（type）ごとの色。増えたらここに追加する。特定の大カテゴリだけ目立たせない — 全部同じ強さの色で塗る
+const typeColors: Record<string, string> = {
+  'Update': 'var(--color-primary)',
+  "Crew's Voice": '#1B5E3C',
+  '3,500 Minds': 'var(--color-primary)',
+};
+const fallbackTypeColor = 'var(--color-tagline)';
+---
+
+<Layout
+  lang="es"
+  title="Project Journal — A Constellation of 3,500 Minds — ai-CABIN1701"
+  description="A field journal of the project as it unfolds — selections, discoveries, and the moments when the constellation begins to appear."
+>
+  <Header lang="es" />
+
+  <div class="tm-hero">
+    <img src={`${base}images/3500-minds/updates.jpg`} alt="A world map at night, glowing points connected by blue threads." />
+    <h1 class="tm-hero-title">Project Journal</h1>
+  </div>
+
+  <section class="tm-essay">
+    <nav class="tm-roomnav">
+      <a href={`${base}es/3500-minds/`}>Concept</a>
+      <a href={`${base}es/3500-minds/five-chapters/`}>Five Chapters</a>
+      <a href={`${base}es/3500-minds/selected-minds/`}>Selected Minds</a>
+      <a href={`${base}es/3500-minds/special-signals/`}>Special Signals</a>
+      <a href={`${base}es/3500-minds/reports/`} class="is-active">Project Journal</a>
+    </nav>
+
+    <div class="tm-body">
+      <p>The constellation is still forming.</p>
+      <p>This page records the journey as it unfolds.</p>
+      <p>Some updates document selections. Others record discoveries, unexpected connections, responses, and observations that emerged during the project.</p>
+      <p>The constellation does not appear all at once. It grows point by point.</p>
+      <p>Some entries record events. Others record the ideas, experiments, and collaboration that helped shape the project.</p>
+    </div>
+  </section>
+
+  <section class="tm-wide">
+    <div class="tm-section">
+      <div class="filter-banner" id="filter-banner" hidden>
+        <span class="filter-label" id="filter-label"></span>
+        <a class="filter-clear" href={reportsHref}>Clear ×</a>
+      </div>
+      <p class="tm-empty-filter" id="no-matches" hidden><em>No entries match this filter.</em></p>
+
+      <div class="tm-grid" id="tm-grid"></div>
+      <div class="tm-empty" id="tm-empty" hidden><p>The journal has not yet begun.</p></div>
+    </div>
+
+    <p class="tm-next"><a href={`${base}es/3500-minds/`}>← Back to Concept</a></p>
+  </section>
+
+  <script is:inline define:vars={{ typeColors, fallbackTypeColor }}>
+    (async function () {
+      const grid = document.getElementById('tm-grid');
+      if (!grid) return;
+      const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+      const api = (isLocal ? 'http://localhost:4323' : 'https://blog.cabin1701.com') + '/api/3500-minds.json';
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      try {
+        const res = await fetch(api, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('fetch failed: ' + res.status);
+        const { items } = await res.json();
+        if (!items || items.length === 0) throw new Error('no posts');
+        grid.innerHTML = items.map((p) => {
+          const cat = Array.isArray(p.category) ? p.category : [];
+          const type = cat[0] || '';
+          const sub = cat[1] || '';
+          const crew = p.tags || [];
+          return `<a class="tm-card" href="${esc(p.url)}" data-type="${esc(type)}" data-category="${esc(sub)}" data-archive="${esc(p.date.slice(0, 7))}" data-tags="${esc(crew.join('|'))}">
+            <span class="tm-card-thumb">${p.hero ? `<img src="${esc(p.hero)}" alt="" loading="lazy" />` : ''}</span>
+            <span class="tm-type-row">
+              <span class="tm-type-tag" style="background:${typeColors[type] || fallbackTypeColor}">${esc(type)}</span>
+              ${sub ? `<span class="tm-subcat-tag">${esc(sub)}</span>` : ''}
+            </span>
+            ${p.crew ? `<span class="tm-crew-mark"><span class="tm-crew-icon" aria-hidden="true">✎&#xFE0E;</span>${esc(p.crew)}</span>` : ''}
+            <span class="tm-card-title">${esc(p.title)}</span>
+            <span class="tm-card-date">${esc(p.date)}</span>
+            ${p.excerpt ? `<span class="tm-card-excerpt">${esc(p.excerpt)}</span>` : ''}
+            <span class="tm-entry-tags">${crew.map((c) => `<span class="tm-tag tm-tag-crew">${esc(c)}</span>`).join('')}</span>
+          </a>`;
+        }).join('');
+      } catch (err) {
+        console.warn('[reports]', err);
+        const empty = document.getElementById('tm-empty');
+        if (empty) empty.hidden = false;
+        return;
+      }
+
+      const params = new URLSearchParams(location.search);
+      const cat = (params.get('cat') || '').trim();
+      const tag = (params.get('tag') || '').trim();
+      const archive = (params.get('archive') || '').trim();
+      const hasFilter = !!(cat || tag || archive);
+      if (!hasFilter) return;
+
+      const cards = Array.from(grid.querySelectorAll('.tm-card'));
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        let match = true;
+        if (archive && card.dataset.archive !== archive) match = false;
+        if (match && cat && card.dataset.type !== cat && card.dataset.category !== cat) match = false;
+        if (match && tag) {
+          const tags = (card.dataset.tags || '').split('|');
+          if (!tags.includes(tag)) match = false;
+        }
+        if (match) visibleCount++;
+        card.hidden = !match;
+      });
+
+      const banner = document.getElementById('filter-banner');
+      const label = document.getElementById('filter-label');
+      if (banner && label) {
+        const parts = [];
+        if (cat) parts.push(cat);
+        if (tag) parts.push(tag);
+        if (archive) parts.push(archive);
+        label.textContent = 'Filter: ' + parts.join(' · ') + ' (' + visibleCount + ')';
+        banner.hidden = false;
+      }
+      const empty = document.getElementById('no-matches');
+      if (empty) empty.hidden = visibleCount !== 0;
+    })();
+  </script>
+
+  <Footer />
+</Layout>
+
+<style is:global>
+  .tm-hero {
+    position: relative;
+    width: 100%;
+    max-height: 70vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #04070f;
+  }
+  .tm-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .tm-hero-title {
+    position: absolute;
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 5vw, 3.2rem);
+    line-height: 1.3;
+    color: #fdf6e8;
+    text-shadow:
+      0 0 12px rgba(253, 220, 150, 0.85),
+      0 0 32px rgba(253, 200, 120, 0.55),
+      0 0 64px rgba(253, 180, 90, 0.35);
+    letter-spacing: 0.02em;
+  }
+  .tm-essay {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    line-height: 1.45;
+    color: var(--color-text);
+    font-size: 1.05rem;
+  }
+  .tm-roomnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 1.5rem 0 2.5rem;
+    font-family: var(--font-nav);
+    font-size: 0.88rem;
+  }
+  .tm-roomnav a {
+    color: var(--color-tagline);
+    text-decoration: none;
+  }
+  .tm-roomnav a.is-active {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 1px solid currentColor;
+  }
+  .tm-roomnav a:hover {
+    color: var(--color-primary);
+  }
+  .tm-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 1rem 0 2rem;
+    line-height: 1.3;
+  }
+  .tm-body p {
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    margin: 0 0 0.5rem;
+  }
+
+  .tm-wide {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .tm-section {
+    padding: 2rem 0 1rem;
+  }
+
+  .tm-empty {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border: 1px dashed var(--color-tagline);
+    border-radius: 4px;
+    font-family: var(--font-nav);
+    font-style: italic;
+    color: var(--color-tagline);
+    text-align: center;
+  }
+  .tm-empty p {
+    margin: 0;
+  }
+
+  .filter-banner[hidden], .tm-empty-filter[hidden] { display: none; }
+  .filter-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 0.6rem 0.9rem;
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--color-tagline);
+    font-family: var(--font-nav);
+    font-size: 0.88rem;
+    color: var(--color-tagline);
+  }
+  .filter-clear {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-style: italic;
+    font-size: 0.85rem;
+  }
+  .filter-clear:hover { text-decoration: underline; }
+  .tm-empty-filter {
+    text-align: center;
+    font-family: var(--font-nav);
+    color: var(--color-tagline);
+    padding: 2rem 0;
+  }
+  .tm-card[hidden] { display: none; }
+
+  .tm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  @media (max-width: 720px) {
+    .tm-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 460px) {
+    .tm-grid { grid-template-columns: 1fr; }
+  }
+  .tm-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+  .tm-card-thumb {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+  }
+  .tm-card-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .tm-card:hover .tm-card-thumb img {
+    transform: scale(1.04);
+  }
+  .tm-type-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .tm-type-tag {
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--font-nav);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    color: #fff;
+  }
+  .tm-subcat-tag {
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--font-nav);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    padding: 0.14rem 0.5rem;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--color-text);
+  }
+  .tm-crew-mark {
+    display: block;
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    color: var(--color-tagline);
+  }
+  .tm-crew-icon {
+    margin-right: 0.35rem;
+    font-style: normal;
+    color: var(--color-primary);
+  }
+  .tm-card-excerpt {
+    display: block;
+    margin: 0.2rem 0 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    opacity: 0.85;
+  }
+  .tm-card-title {
+    font-family: var(--font-nav);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    transition: color 0.2s ease;
+  }
+  .tm-card:hover .tm-card-title {
+    color: var(--color-primary);
+  }
+  .tm-card-date {
+    font-family: var(--font-nav);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--color-tagline);
+    margin-bottom: 0.4rem;
+  }
+
+  .tm-catnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin: 0 0 1.75rem;
+  }
+  .tm-catnav a {
+    font-family: var(--font-nav);
+    font-size: 0.78rem;
+    color: var(--color-tagline);
+    text-decoration: none;
+    opacity: 0.75;
+  }
+  .tm-catnav a:hover {
+    opacity: 1;
+    color: var(--color-primary);
+  }
+
+  .tm-devlog {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  @media (max-width: 720px) {
+    .tm-devlog { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 460px) {
+    .tm-devlog { grid-template-columns: 1fr; }
+  }
+  .tm-devnote {
+    display: block;
+    padding: 1.2rem 1.4rem 1.4rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease;
+  }
+  .tm-devnote:hover {
+    border-color: var(--color-primary);
+  }
+  .tm-devnote:hover .tm-entry-title {
+    color: var(--color-primary);
+  }
+  .tm-entry-date {
+    font-family: var(--font-nav);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--color-tagline);
+    margin: 0 0 0.4rem;
+    text-decoration: none;
+  }
+  .tm-entry-title {
+    font-family: var(--font-nav);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text);
+    margin: 0 0 0.4rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .tm-entry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.9rem;
+  }
+  .tm-tag {
+    font-family: var(--font-nav);
+    font-size: 0.72rem;
+    padding: 0.12rem 0.55rem;
+    border-radius: 2px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .tm-tag-category {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--color-text);
+  }
+  .tm-tag-crew {
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
+  .tm-devnote .tm-tag-crew {
+    border-color: var(--color-tagline);
+    color: var(--color-tagline);
+  }
+  .tm-entry-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .tm-next {
+    margin-top: 3rem;
+    font-family: var(--font-nav);
+  }
+  .tm-next a {
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+</style>

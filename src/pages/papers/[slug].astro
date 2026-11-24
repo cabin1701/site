@@ -149,6 +149,21 @@ const scholarlyArticleLd = {
       </details>
     ))}
 
+    <script>
+      // アンカー（#…）で飛んできた時、閉じた章の中の見出しなら、その章を開いてから見出しまで動く
+      function openTarget() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        const el = document.getElementById(id);
+        const box = el?.closest('details');
+        if (!el || !box) return;
+        box.open = true;
+        el.scrollIntoView({ block: 'start' });
+      }
+      openTarget();
+      window.addEventListener('hashchange', openTarget);
+    </script>
+
     {historyUrl && (
       <p class="pd-provenance">
         <a href={historyUrl} target="_blank" rel="noopener noreferrer">View change history on GitHub →</a>
@@ -258,6 +273,12 @@ const scholarlyArticleLd = {
   }
   .pd-abstract :global(p) {
     margin: 0 0 1.25rem;
+  }
+  /* Abstract の最後の Note（斜体だけの段落）。本文の続きに見えないように、字体を変えて小さく */
+  .pd-abstract :global(p:last-child:has(> em:only-child)) {
+    font-family: var(--font-italic);
+    font-size: 0.9rem;
+    margin-top: 2rem;
   }
 
   .pd-chapter {
