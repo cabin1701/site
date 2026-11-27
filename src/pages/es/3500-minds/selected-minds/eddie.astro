@@ -3,6 +3,10 @@ import Layout from '../../../../layouts/Layout.astro';
 import Header from '../../../../components/Header.astro';
 import Footer from '../../../../components/Footer.astro';
 const base = import.meta.env.BASE_URL;
+import n_openalex from '../../../../data/letters/eddie-openalex.json';
+import n_substack from '../../../../data/letters/eddie-substack.json';
+import n_media_en from '../../../../data/letters/eddie-media-en.json';
+import n_media_es from '../../../../data/letters/eddie-media-es.json';
 ---
 
 <Layout
@@ -52,30 +56,30 @@ const base = import.meta.env.BASE_URL;
     <h3 class="tm-sub">Dónde busqué</h3>
     <ul class="tm-crew">
         <li class="tm-crew-card is-open">
-          <a href={`${base}es/3500-minds/selected-minds/eddie/media-en/`}>
-            <p class="tm-crew-name">Medios — Inglés</p>
-            <p class="tm-crew-engine">Medios de comunicación en inglés</p>
-            <p class="tm-crew-link">Ver →</p>
-          </a>
-        </li>
-        <li class="tm-crew-card is-open">
-          <a href={`${base}es/3500-minds/selected-minds/eddie/media-es/`}>
-            <p class="tm-crew-name">Medios — Español</p>
-            <p class="tm-crew-engine">Medios de comunicación en español</p>
-            <p class="tm-crew-link">Ver →</p>
-          </a>
-        </li>
-        <li class="tm-crew-card is-open">
           <a href={`${base}es/3500-minds/selected-minds/eddie/openalex/`}>
             <p class="tm-crew-name">OpenAlex</p>
-            <p class="tm-crew-engine">Artículos de investigación</p>
+            <p class="tm-crew-engine">Artículos de investigación · {n_openalex.length}</p>
             <p class="tm-crew-link">Ver →</p>
           </a>
         </li>
         <li class="tm-crew-card is-open">
           <a href={`${base}es/3500-minds/selected-minds/eddie/substack/`}>
             <p class="tm-crew-name">Substack</p>
-            <p class="tm-crew-engine">Escritores independientes</p>
+            <p class="tm-crew-engine">Escritores independientes · {n_substack.length}</p>
+            <p class="tm-crew-link">Ver →</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/selected-minds/eddie/media-en/`}>
+            <p class="tm-crew-name">Medios — Inglés</p>
+            <p class="tm-crew-engine">Medios de comunicación en inglés · {n_media_en.length}</p>
+            <p class="tm-crew-link">Ver →</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/selected-minds/eddie/media-es/`}>
+            <p class="tm-crew-name">Medios — Español</p>
+            <p class="tm-crew-engine">Medios de comunicación en español · {n_media_es.length}</p>
             <p class="tm-crew-link">Ver →</p>
           </a>
         </li>
@@ -320,4 +324,5 @@ const base = import.meta.env.BASE_URL;
     font-style: italic;
     opacity: 0.75;
   }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
 </style>

@@ -3,7 +3,7 @@ interface Props {
   lang?: 'en' | 'ja' | 'es';
 }
 
-type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+type NavItem = { label: string; href: string; children?: { label: string; href: string; children?: { label: string; href: string }[] }[] };
 const { lang = 'en' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
@@ -32,7 +32,17 @@ const navAll = lang === 'es'
         children: [
           { label: 'Concepto', href: `${prefix}3500-minds/` },
           { label: 'Five Chapters', href: `${prefix}3500-minds/five-chapters/` },
-          { label: 'Mentes seleccionadas', href: `${prefix}3500-minds/selected-minds/` },
+          {
+            label: 'Mentes seleccionadas', href: `${prefix}3500-minds/selected-minds/`,
+            children: [
+              { label: 'G-Vega', href: `${prefix}3500-minds/selected-minds/g-vega/` },
+              { label: 'Frankie', href: `${prefix}3500-minds/selected-minds/frankie/` },
+              { label: 'C-Vega', href: `${prefix}3500-minds/selected-minds/c-vega/` },
+              { label: 'David', href: `${prefix}3500-minds/selected-minds/david/` },
+              { label: 'Eddie', href: `${prefix}3500-minds/selected-minds/eddie/` },
+              { label: 'Issac', href: `${prefix}3500-minds/selected-minds/issac/` },
+            ],
+          },
           { label: 'Señales especiales', href: `${prefix}3500-minds/special-signals/` },
           { label: 'Diario del proyecto', href: `${prefix}3500-minds/reports/` },
         ],
@@ -86,7 +96,17 @@ const navAll = lang === 'es'
         children: [
           { label: 'Concept', href: `${base}3500-minds/` },
           { label: 'Five Chapters', href: `${base}3500-minds/five-chapters/` },
-          { label: 'Selected Minds', href: `${base}3500-minds/selected-minds/` },
+          {
+            label: 'Selected Minds', href: `${base}3500-minds/selected-minds/`,
+            children: [
+              { label: 'G-Vega', href: `${base}3500-minds/selected-minds/g-vega/` },
+              { label: 'Frankie', href: `${base}3500-minds/selected-minds/frankie/` },
+              { label: 'C-Vega', href: `${base}3500-minds/selected-minds/c-vega/` },
+              { label: 'David', href: `${base}3500-minds/selected-minds/david/` },
+              { label: 'Eddie', href: `${base}3500-minds/selected-minds/eddie/` },
+              { label: 'Issac', href: `${base}3500-minds/selected-minds/issac/` },
+            ],
+          },
           { label: 'Special Signals', href: `${base}3500-minds/special-signals/` },
           { label: 'Project Journal', href: `${base}3500-minds/reports/` },
         ],
@@ -146,7 +166,14 @@ const searchLabel = lang === 'es' ? 'Buscar' : lang === 'ja' ? '検索' : 'Searc
               {item.children && (
                 <ul class="subnav">
                   {item.children.map((child) => (
-                    <li><a href={child.href}>{child.label}</a></li>
+                    <li class={child.children ? 'has-sub2' : undefined}>
+                      <a href={child.href}>{child.label}{child.children && <span class="caret2"> ›</span>}</a>
+                      {child.children && (
+                        <ul class="subnav subnav2">
+                          {child.children.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+                        </ul>
+                      )}
+                    </li>
                   ))}
                 </ul>
               )}
@@ -332,6 +359,10 @@ const searchLabel = lang === 'es' ? 'Buscar' : lang === 'ja' ? '検索' : 'Searc
     display: block;
   }
 
+  .subnav2 { top: -0.5rem; left: 100%; }
+  .has-sub2:hover > .subnav2,
+  .has-sub2:focus-within > .subnav2 { display: block; }
+  .caret2 { margin-left: 0.6rem; opacity: 0.6; }
   .subnav a {
     display: block;
     padding: 0.35rem 1rem;
@@ -364,5 +395,6 @@ const searchLabel = lang === 'es' ? 'Buscar' : lang === 'ja' ? '検索' : 'Searc
     .subnav a {
       font-size: 0.95rem;
     }
+    .subnav2 { top: 100%; left: 1rem; }
   }
 </style>

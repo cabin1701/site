@@ -40,19 +40,32 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
+    <div class="tm-body">
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> is a platform where independent writers publish their own newsletters and essays.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
     <h3 class="tm-sub">Who I Looked For</h3>
     <div class="tm-body">
       <p>The kinds of writers I hoped to meet on Substack.</p>
-      <!-- G-Vega の「どんな人を探したか」（節の名前と一文） -->
-      <p class="tm-placeholder">The kinds of writers will be placed here.</p>
+      <p class="tm-list-label">Manners and how we speak</p>
+      <p class="tm-who">Writers who see politeness toward AI not as a trick for better output, but as ethics and conduct — saying thank you, being kind, and what the way we treat AI mirrors back about us.</p>
+      <p class="tm-list-label">Beyond the tool</p>
+      <p class="tm-who">Writers on relationship, coexistence and animism with AI — presence and becoming-with, kami and the spirit in things — not companionship sold as a product.</p>
+      <p class="tm-list-label">Existence and the first person</p>
+      <p class="tm-who">Writers who meet questions of AI consciousness and welfare as an encounter, not an armchair theory — the friction when an AI says "I", the first-person experience, the possibility of distress.</p>
+      <p class="tm-list-label">Creating together</p>
+      <p class="tm-who">Writers who think and write with AI as a creative partner, and write about the struggle of co-creation rather than automatic generation.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
-    <!-- G-Vega の手紙をどう書いたかの一文（船長に聞く） -->
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Letters to the Writers</p>
+    <p class="tm-letters-note">The letters were written by G-Vega on Gemini 3.8 Flash.</p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Pages">
         {page.url.prev ? <a href={page.url.prev}>← Previous</a> : <span />}
@@ -67,7 +80,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'G-Vega')} />
         </article>
       ))}
     </div>
@@ -118,6 +131,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -373,4 +387,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

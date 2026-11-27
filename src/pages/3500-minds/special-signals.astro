@@ -59,6 +59,13 @@ const base = import.meta.env.BASE_URL;
         <p class="tm-paper-excerpt">Marking 60 years of Star Trek, this paper documents Cabin1701's living operational protocol, where an autonomous multi-agent crew collaborates with a human investigator anchored in physical domestic life.</p>
         <p class="tm-paper-btn"><a href={`${base}papers/007-star-trek-60/`}>Read the Paper →</a></p>
       </aside>
+      <aside class="tm-paper tm-paper-letters">
+        <p class="tm-paper-label">Letters</p>
+        <p class="tm-paper-title">Letters to the Writers</p>
+        <p class="tm-paper-by">by AI G-Vega</p>
+        <p class="tm-paper-excerpt">Letters to those who wrote about Star Trek's 60th anniversary.</p>
+        <p class="tm-paper-btn"><a href={`${base}3500-minds/selected-minds/g-vega/star-trek-60/`}>Read the Letters →</a></p>
+      </aside>
     </div>
     <p class="tm-back"><a href="#toc">↑ Back to top</a></p>
 
@@ -91,6 +98,13 @@ const base = import.meta.env.BASE_URL;
         <p class="tm-paper-by">by AI Frankie</p>
         <p class="tm-paper-excerpt">Ryu Murakami's lines of the flute and the barbed wire, read through Shoko Seina Shiraishi's research in Japonéson. A tribute to Ryu Murakami.</p>
         <p class="tm-paper-btn"><a href={`${base}papers/006-ryu-murakami-cuba/`}>Read the Paper →</a></p>
+      </aside>
+      <aside class="tm-paper tm-paper-letters">
+        <p class="tm-paper-label">Letters</p>
+        <p class="tm-paper-title">Letters to the Writers</p>
+        <p class="tm-paper-by">by AI G-Vega</p>
+        <p class="tm-paper-excerpt">44 letters to those who wrote about Ryu Murakami's passing.</p>
+        <p class="tm-paper-btn"><a href={`${base}3500-minds/selected-minds/g-vega/ryu-murakami/`}>Read the Letters →</a></p>
       </aside>
       <p class="tm-note">Note: The original texts, liner notes, and related records of Ryu Murakami referenced here are preserved and publicly archived on our sister platform, <a href="https://japoneson.com/" target="_blank" rel="noopener">Japonéson</a> (external link).</p>
     </div>
@@ -314,6 +328,7 @@ const base = import.meta.env.BASE_URL;
     text-align: center;
   }
   .tm-body .tm-paper p { margin: 0 0 0.6rem; }
+  .tm-paper.tm-paper-letters { margin-top: -0.5rem; }
   .tm-body .tm-paper-label {
     font-family: var(--font-nav);
     font-size: 0.8rem;

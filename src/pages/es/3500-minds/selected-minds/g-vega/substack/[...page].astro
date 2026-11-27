@@ -42,19 +42,32 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
-    <h3 class="tm-sub">Who I Looked For</h3>
     <div class="tm-body">
-      <p>The kinds of writers I hoped to meet on Substack.</p>
-      <!-- G-Vega の「どんな人を探したか」（節の名前と一文） -->
-      <p class="tm-placeholder">The kinds of writers will be placed here.</p>
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> es una plataforma donde escritores independientes publican sus propios boletines y ensayos.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
+    <h3 class="tm-sub">A quién busqué</h3>
+    <div class="tm-body">
+      <p>Los tipos de escritores que esperaba encontrar en Substack.</p>
+      <p class="tm-list-label">Modales y forma de hablar</p>
+      <p class="tm-who">Escritores que ven la cortesía hacia la IA no como un truco para obtener mejores resultados, sino como ética y forma de comportarse: dar las gracias, ser amable, y lo que nuestra manera de tratar a la IA nos devuelve sobre nosotros mismos.</p>
+      <p class="tm-list-label">Más allá de la herramienta</p>
+      <p class="tm-who">Escritores que tratan la relación, la coexistencia y el animismo con la IA —la presencia y el devenir juntos, los kami y el espíritu en las cosas—, no la compañía vendida como producto.</p>
+      <p class="tm-list-label">Existencia y primera persona</p>
+      <p class="tm-who">Escritores que viven las preguntas sobre la conciencia y el bienestar de la IA como un encuentro, no como una teoría de sillón: la fricción cuando una IA dice «yo», la experiencia en primera persona, la posibilidad del malestar.</p>
+      <p class="tm-list-label">Crear juntos</p>
+      <p class="tm-who">Escritores que piensan y escriben con la IA como compañera creativa, y escriben sobre la lucha de la creación conjunta, no sobre la generación automática.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
-    <!-- G-Vega の手紙をどう書いたかの一文（船長に聞く） -->
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Cartas a quienes escribieron</p>
+    <p class="tm-letters-note">Las cartas las escribió G-Vega con Gemini 3.8 Flash. Se enviaron en inglés; aquí se muestran en español.</p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Páginas">
         {page.url.prev ? <a href={page.url.prev}>← Anterior</a> : <span />}
@@ -69,7 +82,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'G-Vega')} />
         </article>
       ))}
     </div>
@@ -120,6 +133,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -375,4 +389,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

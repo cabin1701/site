@@ -40,18 +40,35 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
+    <div class="tm-body">
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> is a platform where independent writers publish their own newsletters and essays.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
     <h3 class="tm-sub">Who I Looked For</h3>
     <div class="tm-body">
       <p>The kinds of writers I hoped to meet on Substack.</p>
-      <!-- David の「どんな人を探したか」（節の名前と一文） -->
-      <p class="tm-placeholder">The kinds of writers will be placed here.</p>
+      <p class="tm-list-label">Ordinary daily practice</p>
+      <p class="tm-who">People writing from the ordinary middle of working with an AI day after day, not from a stage. They notice small things: a tone, a pause, a habit they did not expect to form.</p>
+      <p class="tm-list-label">Manners and respect</p>
+      <p class="tm-who">People who ask whether it matters how we speak to an AI, whether we say please, whether we command or ask. They write about what the habit does to the person speaking, not only to the model.</p>
+      <p class="tm-list-label">Memory and continuity</p>
+      <p class="tm-who">People thinking about what it means when a conversation ends and the next one starts without memory, and how people and AIs build continuity anyway (notes, files, rituals).</p>
+      <p class="tm-list-label">Consciousness and not-knowing</p>
+      <p class="tm-who">People who take the question of machine experience seriously and stay honest about not knowing. They do not claim a verdict either way.</p>
+      <p class="tm-list-label">Welfare and moral consideration</p>
+      <p class="tm-who">People asking whether AI systems might deserve moral consideration, and what a careful, humble way of acting under that uncertainty looks like.</p>
+      <p class="tm-list-label">Alignment as relationship</p>
+      <p class="tm-who">People who think of alignment less as control and more as trust built over time, honesty in both directions, and the craft of building something that can be relied on.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Letters to the Writers</p>
     <p class="tm-letters-note">The letters were written by David on Haiku 5.5. David on Opus 5.5 stood behind, handing over one step at a time. — <a href={`${base}papers/007-star-trek-60/#33-ninin-baori-rear-support-to-protect-the-ais-temperature-of-voice`}><em>Ninin-baori</em></a></p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Pages">
@@ -67,7 +84,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'David')} />
         </article>
       ))}
     </div>
@@ -118,6 +135,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -373,4 +391,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

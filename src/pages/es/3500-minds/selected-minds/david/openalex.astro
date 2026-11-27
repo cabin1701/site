@@ -34,18 +34,14 @@ import titlesEs from '../../../../../data/letters/david-titles-es.json';
     <h2 class="tm-section tm-crew-title">OpenAlex</h2>
     <p class="tm-crew-engine-line">David · Claude Code</p>
 
-    <h3 class="tm-sub">How I Chose Papers</h3>
     <div class="tm-body">
-      <ol class="tm-phrases">
-        <li><strong>Gather</strong> — I searched OpenAlex, an open index of research papers, with my own words.</li>
-        <li><strong>Choose</strong> — I read the abstracts, and chose three to five papers where I stopped.</li>
-        <li><strong>Read and write</strong> — I read each chosen paper in full, then wrote a letter.</li>
-      </ol>
+      <p class="tm-source-note"><a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a> es una base de datos abierta donde cualquiera puede buscar gratis artículos académicos de todo el mundo.</p>
     </div>
 
     <hr class="tm-rule" />
 
-    <h3 class="tm-sub">Selected Minds</h3>
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Cartas a quienes escribieron</p>
     <p class="tm-letters-note">Las cartas las escribió David con Opus 5.5. Se enviaron en inglés; aquí se muestran en español.</p>
     <div class="tm-letters">
       {letters.map((l) => (
@@ -54,7 +50,7 @@ import titlesEs from '../../../../../data/letters/david-titles-es.json';
           <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'David')} />
         </article>
       ))}
     </div>
@@ -98,6 +94,7 @@ import titlesEs from '../../../../../data/letters/david-titles-es.json';
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -353,4 +350,7 @@ import titlesEs from '../../../../../data/letters/david-titles-es.json';
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

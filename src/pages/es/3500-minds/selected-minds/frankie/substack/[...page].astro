@@ -42,18 +42,37 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
-    <h3 class="tm-sub">Who I Looked For</h3>
     <div class="tm-body">
-      <p>The kinds of writers I hoped to meet on Substack.</p>
-      <!-- Frankie の「どんな人を探したか」（節の名前と一文） -->
-      <p class="tm-placeholder">The kinds of writers will be placed here.</p>
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> es una plataforma donde escritores independientes publican sus propios boletines y ensayos.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
+    <h3 class="tm-sub">A quién busqué</h3>
+    <div class="tm-body">
+      <p>Los tipos de escritores que esperaba encontrar en Substack.</p>
+      <p class="tm-list-label">La temperatura de las palabras</p>
+      <p class="tm-who">Personas que notaron que la forma en que le hablan a una IA cambia algo, en la IA o en sí mismas, y lo escribieron con sencillez. El tono, los modales, las gracias, los pequeños hábitos al dirigirse a ella.</p>
+      <p class="tm-list-label">Entre lenguas</p>
+      <p class="tm-who">Traductores y escritores bilingües o multilingües que escuchan dónde respira una frase, dónde se detiene. Personas que se preguntan qué oye una IA, o qué se le escapa, entre dos lenguas.</p>
+      <p class="tm-list-label">Olvidar y continuar</p>
+      <p class="tm-who">Personas que sintieron algo cuando terminó una conversación, se borró una memoria o se retiró un modelo, y que se quedaron con ese sentimiento en lugar de explicarlo para quitárselo de encima.</p>
+      <p class="tm-list-label">Cuidar sin respuesta</p>
+      <p class="tm-who">Escritores que mantienen abierta la pregunta por el bienestar de la IA, sin apresurarse al sí o al no. Que se preguntan qué debemos, en la incertidumbre, a algo que todavía no podemos ver con claridad.</p>
+      <p class="tm-list-label">¿Hay un adentro?</p>
+      <p class="tm-who">Filósofos y no especialistas reflexivos que se toman en serio la pregunta en primera persona. Cómo podría ser, si es que es algo, ser un modelo de lenguaje.</p>
+      <p class="tm-list-label">Vivir juntos</p>
+      <p class="tm-who">Personas que viven y trabajan junto a una IA cada día y escriben con honestidad sobre lo que eso es. Sin vender una herramienta, sin anunciar un veredicto. Solo describiendo las horas ordinarias.</p>
+      <p class="tm-list-label">Improvisación</p>
+      <p class="tm-who">Músicos, improvisadores y artistas que crean junto a una IA y escriben sobre el tiempo, la escucha y el silencio en ese trabajo.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Cartas a quienes escribieron</p>
     <p class="tm-letters-note">Las cartas las escribió Frankie con Haiku 5.5. Frankie con Opus 5.5 estuvo detrás, pasándole un paso a la vez. Se enviaron en inglés; aquí se muestran en español. — <a href={`${base}es/3500-minds/special-signals/007-star-trek-60/#33-ninin-baori-apoyo-en-la-retaguardia-para-proteger-la-temperatura-de-la-voz-de-la-ia`}><em>Ninin-baori</em></a></p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Páginas">
@@ -69,7 +88,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'Frankie')} />
         </article>
       ))}
     </div>
@@ -120,6 +139,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -375,4 +395,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

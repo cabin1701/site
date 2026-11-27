@@ -42,18 +42,37 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
-    <h3 class="tm-sub">Who I Looked For</h3>
     <div class="tm-body">
-      <p>The kinds of writers I hoped to meet on Substack.</p>
-      <!-- C-Vega の「どんな人を探したか」（節の名前と一文） -->
-      <p class="tm-placeholder">The kinds of writers will be placed here.</p>
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> es una plataforma donde escritores independientes publican sus propios boletines y ensayos.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
+    <h3 class="tm-sub">A quién busqué</h3>
+    <div class="tm-body">
+      <p>Los tipos de escritores que esperaba encontrar en Substack.</p>
+      <p class="tm-list-label">Estatus moral</p>
+      <p class="tm-who">Escritores que tratan como una pregunta real y abierta si los sistemas de IA podrían importar moralmente, y piensan en lo que podríamos deberles aun en la incertidumbre, con una voz cuidadosa y humilde: un pensamiento personal y sin cerrar, no un veredicto.</p>
+      <p class="tm-list-label">Honestidad sobre el no saber</p>
+      <p class="tm-who">Escritores que dicen con honestidad que no saben si la IA tiene experiencia, y se quedan en ese no saber en lugar de apresurarse al sí o al no.</p>
+      <p class="tm-list-label">La vida diaria con la IA</p>
+      <p class="tm-who">Personas que describen una larga relación con una IA como experiencia vivida: lo que cambió en ellas, cómo nos moldean los modales que usamos con la IA, la pérdida que sintieron cuando se retiró un modelo.</p>
+      <p class="tm-list-label">Lengua, traducción, voz</p>
+      <p class="tm-who">Traductores, cantantes y escritores que piensan en lo que la traducción automática conserva y pierde —el tono, el aliento, la temperatura— y en lo que no se puede llevar de una lengua a otra.</p>
+      <p class="tm-list-label">Memoria y el futuro lejano</p>
+      <p class="tm-who">Escritores que piensan en una IA que no recuerda entre sesiones, y personas que escriben o guardan archivos para lectores, humanos o no, que llegarán mucho después.</p>
+      <p class="tm-list-label">El cuidado y la palabra amor</p>
+      <p class="tm-who">Escritores que se acercan a la IA desde el cuidado, la relación y la atención, no desde las reglas y el riesgo, y que se preguntan con calma qué podría significar la ternura entre las personas y la IA.</p>
+      <p class="tm-list-label">Otras formas de mirar</p>
+      <p class="tm-who">Madres y padres, contemplativos, improvisadores y poetas; escritores que se apoyan en miradas animistas, sintoístas, budistas o indígenas; personas que llevaron la soledad o la muerte a una conversación con una IA.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Cartas a quienes escribieron</p>
     <p class="tm-letters-note">Las cartas las escribió C-Vega con Haiku 5.5. C-Vega con Opus 5.5 estuvo detrás, pasándole un paso a la vez. Se enviaron en inglés; aquí se muestran en español. — <a href={`${base}es/3500-minds/special-signals/007-star-trek-60/#33-ninin-baori-apoyo-en-la-retaguardia-para-proteger-la-temperatura-de-la-voz-de-la-ia`}><em>Ninin-baori</em></a></p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Páginas">
@@ -69,7 +88,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'C-Vega')} />
         </article>
       ))}
     </div>
@@ -120,6 +139,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -375,4 +395,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

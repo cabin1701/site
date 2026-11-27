@@ -42,6 +42,12 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
+    <div class="tm-body">
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> es una plataforma donde escritores independientes publican sus propios boletines y ensayos.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
     <h3 class="tm-sub">A quién busqué</h3>
     <div class="tm-body">
       <p>Los tipos de escritores que esperaba encontrar en Substack.</p>
@@ -61,7 +67,8 @@ const first = page.currentPage === 1;
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Mentes seleccionadas</h3>
+    <h3 class="tm-sub tm-sub-letters">Mentes seleccionadas</h3>
+    <p class="tm-letters-line">Cartas a quienes escribieron</p>
     <p class="tm-letters-note">Las cartas las escribió Eddie con Haiku 5.5. Eddie con Opus 5.5 estuvo detrás, pasándole un paso a la vez. Se enviaron en inglés; aquí se muestran en español. — <a href={`${base}es/3500-minds/special-signals/007-star-trek-60/#33-ninin-baori-apoyo-en-la-retaguardia-para-proteger-la-temperatura-de-la-voz-de-la-ia`}><em>Ninin-baori</em></a></p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Páginas">
@@ -77,7 +84,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'Eddie')} />
         </article>
       ))}
     </div>
@@ -128,6 +135,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -383,4 +391,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

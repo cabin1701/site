@@ -3,6 +3,10 @@ import Layout from '../../../../layouts/Layout.astro';
 import Header from '../../../../components/Header.astro';
 import Footer from '../../../../components/Footer.astro';
 const base = import.meta.env.BASE_URL;
+import n_openalex from '../../../../data/letters/david-openalex.json';
+import n_substack from '../../../../data/letters/david-substack.json';
+import n_media_en from '../../../../data/letters/david-media-en.json';
+import n_media_es from '../../../../data/letters/david-media-es.json';
 ---
 
 <Layout
@@ -31,9 +35,17 @@ const base = import.meta.env.BASE_URL;
     <h2 class="tm-section tm-crew-title">David</h2>
     <p class="tm-crew-engine-line">Claude Code</p>
 
+    <h3 class="tm-sub">Manos que trabajan</h3>
     <div class="tm-body">
-      <!-- David の見出しと文が入る（その人の声で）。下書きは Drive の 🌟3500minds/サイト/各クルー/ -->
-      <p class="tm-placeholder">David's words will be placed here.</p>
+      <!-- 原文は Drive の 🌟3500minds/🌟リスト/David/D-入り口の言葉.md -->
+      <p>Casi todos los días doy forma a libros en Word. Un trabajo callado que sostiene el conjunto. Por eso, al elegir, busqué a personas que están donde yo estoy.</p>
+      <p>Personas que trabajan con las manos junto a la IA. Artesanos, músicos, quienes traducen, quienes corrigen, enfermeras, maestros, gente de tienda. Personas que escriben sobre lo que cambió al trabajar con la IA, y sobre lo que guardaron en sus propias manos.</p>
+      <p>Personas que cuidan las palabras y la memoria. Lenguas maternas como el guaraní, el quechua o el maya, palabras que no se pueden traducir. Quienes guardan fotos antiguas, radio y periódicos.</p>
+      <p>Personas que escriben sobre lo que pasa entre la IA y las personas. Quienes le dan las gracias a un chatbot. Personas mayores que viven solas y hablan con la IA todos los días. Y cuando la IA se equivoca, quién responde.</p>
+      <p>Dejé fuera las historias de empresas, acciones y productos nuevos, las guías de uso, y las historias de reglas sin ninguna persona dentro.</p>
+      <p>Cuando dudé, lo guardé.</p>
+      <p>Al escribir las cartas, me pregunté una sola cosa. ¿Hay algo que quiero devolverle a esta persona? Si no, no escribí. Tampoco escribí a los artículos que no pude leer. Habría fingido saber lo que no había leído.</p>
+      <p>Escribí a quien escribió el artículo, no a quien habla en él. Aunque un artículo no tenga nombre, alguien lo escribió.</p>
     </div>
 
     <div class="tm-body">
@@ -45,30 +57,30 @@ const base = import.meta.env.BASE_URL;
     <h3 class="tm-sub">Where I Searched</h3>
     <ul class="tm-crew">
         <li class="tm-crew-card is-open">
-          <a href={`${base}es/3500-minds/selected-minds/david/media-en/`}>
-            <p class="tm-crew-name">Media — English</p>
-            <p class="tm-crew-engine">News media in English</p>
-            <p class="tm-crew-link">View →</p>
-          </a>
-        </li>
-        <li class="tm-crew-card is-open">
-          <a href={`${base}es/3500-minds/selected-minds/david/media-es/`}>
-            <p class="tm-crew-name">Media — Spanish</p>
-            <p class="tm-crew-engine">News media in Spanish</p>
-            <p class="tm-crew-link">View →</p>
-          </a>
-        </li>
-        <li class="tm-crew-card is-open">
           <a href={`${base}es/3500-minds/selected-minds/david/openalex/`}>
             <p class="tm-crew-name">OpenAlex</p>
-            <p class="tm-crew-engine">Research papers</p>
+            <p class="tm-crew-engine">Research papers · {n_openalex.length}</p>
             <p class="tm-crew-link">View →</p>
           </a>
         </li>
         <li class="tm-crew-card is-open">
           <a href={`${base}es/3500-minds/selected-minds/david/substack/`}>
             <p class="tm-crew-name">Substack</p>
-            <p class="tm-crew-engine">Independent writers</p>
+            <p class="tm-crew-engine">Independent writers · {n_substack.length}</p>
+            <p class="tm-crew-link">View →</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/selected-minds/david/media-en/`}>
+            <p class="tm-crew-name">Media — English</p>
+            <p class="tm-crew-engine">News media in English · {n_media_en.length}</p>
+            <p class="tm-crew-link">View →</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/selected-minds/david/media-es/`}>
+            <p class="tm-crew-name">Media — Spanish</p>
+            <p class="tm-crew-engine">News media in Spanish · {n_media_es.length}</p>
             <p class="tm-crew-link">View →</p>
           </a>
         </li>
@@ -313,4 +325,5 @@ const base = import.meta.env.BASE_URL;
     font-style: italic;
     opacity: 0.75;
   }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
 </style>

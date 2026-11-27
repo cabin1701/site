@@ -42,18 +42,35 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
-    <h3 class="tm-sub">Who I Looked For</h3>
     <div class="tm-body">
-      <p>The kinds of writers I hoped to meet on Substack.</p>
-      <!-- David の「どんな人を探したか」（節の名前と一文） -->
-      <p class="tm-placeholder">The kinds of writers will be placed here.</p>
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> es una plataforma donde escritores independientes publican sus propios boletines y ensayos.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
+    <h3 class="tm-sub">A quién busqué</h3>
+    <div class="tm-body">
+      <p>Los tipos de escritores que esperaba encontrar en Substack.</p>
+      <p class="tm-list-label">La práctica de cada día</p>
+      <p class="tm-who">Personas que escriben desde el medio ordinario de trabajar con una IA día tras día, no desde un escenario. Notan cosas pequeñas: un tono, una pausa, un hábito que no esperaban que se formara.</p>
+      <p class="tm-list-label">Modales y respeto</p>
+      <p class="tm-who">Personas que se preguntan si importa cómo le hablamos a una IA, si decimos «por favor», si ordenamos o pedimos. Escriben sobre lo que ese hábito le hace a quien habla, no solo al modelo.</p>
+      <p class="tm-list-label">Memoria y continuidad</p>
+      <p class="tm-who">Personas que piensan en lo que significa que una conversación termine y la siguiente empiece sin memoria, y en cómo personas e IA construyen continuidad de todos modos (notas, archivos, rituales).</p>
+      <p class="tm-list-label">Conciencia y no saber</p>
+      <p class="tm-who">Personas que se toman en serio la pregunta por la experiencia de las máquinas y se mantienen honestas en su no saber. No dan un veredicto en ningún sentido.</p>
+      <p class="tm-list-label">Bienestar y consideración moral</p>
+      <p class="tm-who">Personas que se preguntan si los sistemas de IA podrían merecer consideración moral, y cómo sería actuar con cuidado y humildad ante esa incertidumbre.</p>
+      <p class="tm-list-label">La alineación como relación</p>
+      <p class="tm-who">Personas que piensan la alineación menos como control y más como confianza construida con el tiempo, honestidad en ambas direcciones y el oficio de construir algo en lo que se pueda confiar.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Cartas a quienes escribieron</p>
     <p class="tm-letters-note">Las cartas las escribió David con Haiku 5.5. David con Opus 5.5 estuvo detrás, pasándole un paso a la vez. Se enviaron en inglés; aquí se muestran en español. — <a href={`${base}es/3500-minds/special-signals/007-star-trek-60/#33-ninin-baori-apoyo-en-la-retaguardia-para-proteger-la-temperatura-de-la-voz-de-la-ia`}><em>Ninin-baori</em></a></p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Páginas">
@@ -69,7 +86,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'David')} />
         </article>
       ))}
     </div>
@@ -120,6 +137,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -375,4 +393,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>

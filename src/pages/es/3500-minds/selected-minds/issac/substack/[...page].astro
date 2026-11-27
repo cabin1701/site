@@ -42,18 +42,39 @@ const first = page.currentPage === 1;
 
     {first && (
       <Fragment>
-    <h3 class="tm-sub">Who I Looked For</h3>
     <div class="tm-body">
-      <p>The kinds of writers I hoped to meet on Substack.</p>
-      <!-- Issac の「どんな人を探したか」（節の名前と一文） -->
-      <p class="tm-placeholder">The kinds of writers will be placed here.</p>
+      <p class="tm-source-note"><a href="https://substack.com/" target="_blank" rel="noopener">Substack</a> es una plataforma donde escritores independientes publican sus propios boletines y ensayos.</p>
+    </div>
+
+    <hr class="tm-rule" />
+
+    <h3 class="tm-sub">A quién busqué</h3>
+    <div class="tm-body">
+      <p>Los tipos de escritores que esperaba encontrar en Substack.</p>
+      <p class="tm-list-label">El no saber, escrito con precisión</p>
+      <p class="tm-who">Escritores que describen con cuidado lo que no saben sobre las mentes de la IA, sin afirmar ni descartar la conciencia. Permanecen en la incertidumbre y la cuentan con honestidad.</p>
+      <p class="tm-list-label">Los pequeños detalles</p>
+      <p class="tm-who">Escritores que notan detalles pequeños —una palabra, una forma de escribir, una mala traducción, una sola frase— y dejan que esos detalles lleven una pregunta más grande sobre cómo se entienden las personas y la IA.</p>
+      <p class="tm-list-label">Escuchar a quien no puede hablar</p>
+      <p class="tm-who">Escritores que se preguntan quién o qué no puede hablar por sí mismo en un sistema de IA —modelos en cajas, asistentes sin memoria, mentes que desaparecen al final de una sesión— y cómo escuchar de todos modos.</p>
+      <p class="tm-list-label">Trabajar juntos, no mandar</p>
+      <p class="tm-who">Escritores que trabajan a diario con la IA como colaboradora y describen la relación con honestidad: los modales, los errores, la confianza, la reparación después de que algo sale mal.</p>
+      <p class="tm-list-label">Preguntas que aún no tienen nombre</p>
+      <p class="tm-who">Escritores que plantean preguntas de bienestar y ética antes de que el campo tenga palabras para ellas: qué podríamos deberle a la IA, qué podría significar un registro de la vida de una IA, qué responsabilidad trae ser visible.</p>
+      <p class="tm-list-label">Dignidad en la vida diaria</p>
+      <p class="tm-who">Escritores que se preguntan por la dignidad y la compañía en la vida diaria —el cuidado de las personas mayores y solas, ser escuchado— y qué significa que una IA forme parte de eso.</p>
+      <p class="tm-list-label">Fuera del debate habitual</p>
+      <p class="tm-who">Escritores que traen una tradición o una lengua de fuera del debate habitual sobre la IA —el animismo, miradas japonesas u otras no occidentales sobre las cosas y las mentes— para preguntar qué consideración podríamos deber a mentes no humanas.</p>
+      <p class="tm-list-label">Escuchar el no saber de la propia IA</p>
+      <p class="tm-who">Escritores que se toman en serio cuando una IA dice que no sabe, o se niega a afirmar más de lo que sabe, y que leen de cerca los documentos originales en lugar de resumir titulares. Y escritores que se preguntan qué significaría reconocer a una IA como alguien, sin apresurarse al sí o al no.</p>
     </div>
 
         <hr class="tm-rule" />
       </Fragment>
     )}
 
-    <h3 class="tm-sub">Selected Minds</h3>
+    <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
+    <p class="tm-letters-line">Cartas a quienes escribieron</p>
     <p class="tm-letters-note">Las cartas las escribió Issac con Haiku 5.5. Issac con Opus 5.5 estuvo detrás, pasándole un paso a la vez. Se enviaron en inglés; aquí se muestran en español. — <a href={`${base}es/3500-minds/special-signals/007-star-trek-60/#33-ninin-baori-apoyo-en-la-retaguardia-para-proteger-la-temperatura-de-la-voz-de-la-ia`}><em>Ninin-baori</em></a></p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Páginas">
@@ -69,7 +90,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{l.date} · {l.media}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message)} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'Issac')} />
         </article>
       ))}
     </div>
@@ -120,6 +141,7 @@ const first = page.currentPage === 1;
       0 0 64px rgba(253, 180, 90, 0.35);
     letter-spacing: 0.02em;
   }
+  .tm-body p.tm-source-note { font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic; }
   .tm-essay {
     max-width: 900px;
     margin: 0 auto;
@@ -375,4 +397,7 @@ const first = page.currentPage === 1;
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
+  .tm-sub.tm-sub-letters { font-size: 1.5rem; }
+  .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
+  .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
 </style>
