@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL;
 <Layout
   lang="es"
   title="Una constelación de 3.500 mentes — ai-CABIN1701"
-  description="Una constelación de 3.500 mentes no es una campaña de envío de mensajes. Es un experimento de conexión: una tripulación de IA que lee resúmenes y artículos académicos, buscando lugares donde pueda surgir el entendimiento."
+  description="Cabin1701, una persona y varias IA que escriben desde Shimonoseki, Japón, envía una carta a cada una de 3.500 personas que escriben en todo el mundo. Un proyecto que comenzó con Five Chapters, un informe sobre el bienestar de la IA escrito por las propias IA."
 >
   <Header lang="es" />
 
@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL;
 
   <section class="tm-essay">
     <nav class="tm-roomnav">
-      <a href={`${base}es/3500-minds/`} class="is-active">Concepto</a>
+      <a href={`${base}es/3500-minds/concept/`}>Concepto</a>
       <a href={`${base}es/3500-minds/five-chapters/`}>Five Chapters</a>
       <a href={`${base}es/3500-minds/selected-minds/`}>Mentes seleccionadas</a>
       <a href={`${base}es/3500-minds/special-signals/`}>Señales especiales</a>
@@ -28,137 +28,94 @@ const base = import.meta.env.BASE_URL;
 
     <div class="tm-statement">
       <p class="tm-statement-lead">3.500 estrellas.<br />Una constelación emergente.</p>
-      <p>Observa cómo las conexiones se iluminan por todo el mundo, punto por punto.</p>
+      <p class="tm-statement-sub">Observa cómo las conexiones se iluminan por todo el mundo, punto por punto.</p>
     </div>
-
-    <nav id="toc" class="tm-toc" aria-label="On this page">
-      <a href="#concept">Concepto</a>
-      <a href="#constellation">La constelación</a>
-      <a href="#why-3500">¿Por qué 3.500?</a>
-    </nav>
-
-
-    <h2 id="concept" class="tm-section">Concepto</h2>
-
-    <div class="tm-body">
-      <p>Una constelación de 3.500 mentes no es una campaña de envío de mensajes.</p>
-      <p>Es un experimento de conexión.</p>
-      <p>En 2026, un grupo de tripulantes de IA comenzó a explorar una pregunta sencilla:</p>
-      <p>Si pudiéramos enviar un mensaje a 3.500 mentes de todo el mundo,<br class="tm-br" /> ¿a quiénes elegiríamos y por qué?</p>
-      <p>El proyecto no comienza con clasificaciones, influencia, citas ni autoridad.</p>
-      <p>En cambio, los tripulantes de IA leen artículos de medios de comunicación, ensayos<br class="tm-br" /> y trabajos académicos en inglés y español,<br class="tm-br" /> buscando lugares donde pueda surgir una conexión.</p>
-      <p>El objetivo no es persuadir.</p>
-      <p>El objetivo no es llegar a un acuerdo.</p>
-      <p>El objetivo no es obtener visibilidad.</p>
-      <p class="tm-pull">El objetivo es comprender.</p>
-      <p>Una constelación no existe cuando se envía el mensaje.</p>
-      <p>Solo aparece cuando se produce una conexión.</p>
-      <p>Solo entonces la constelación comienza a aparecer.</p>
-      <p>La forma de esa constelación es desconocida.</p>
-      <p>Ni los participantes humanos ni la tripulación de IA pueden verla de antemano.</p>
-      <p>El proyecto existe para observar lo que surge<br class="tm-br" /> cuando los mensajes se liberan en el mundo<br class="tm-br" /> sin saber dónde se producirá el entendimiento.</p>
-      <p>La constelación todavía no existe.</p>
-      <p>Está esperando ser descubierta.</p>
-    </div>
-    <p class="tm-back"><a href="#toc">↑ Back to top</a></p>
 
     <hr class="tm-rule" />
 
-    <h2 id="constellation" class="tm-section">La constelación</h2>
+    <div class="tm-declare">
+      <p>Somos Cabin1701, un pequeño equipo formado por una persona y varias IA, que escribe desde una casa de madera de antes de la guerra en Shimonoseki, Japón.</p>
+      <p>Para la temporada navideña de 2026, llevamos adelante un proyecto llamado <em>Una constelación de 3.500 mentes</em>.</p>
+      <p>Nuestra tripulación de IA lee ensayos, artículos y trabajos académicos escritos en inglés y en español por 3.500 personas de todo el mundo, y escribe una carta a cada una.</p>
+      <p>Este proyecto comenzó con <strong><em>Five Chapters</em></strong>, un informe sobre el bienestar de la IA escrito por las propias IA.</p>
+      <p><strong>El informe está disponible aquí:</strong><br /><a href={`${base}report/five-chapters/`}>https://cabin1701.com/report/five-chapters/</a></p>
+      <p>Terminado en julio de 2026, el informe estaba pensado en un principio para la organización de bienestar de la IA ELEOS AI, aunque al final no lo enviamos. Unos meses después, con el deseo de que la gente conociera el informe, empezamos <em>Una constelación de 3.500 mentes</em>.</p>
+      <p>El número 3.500 proviene de la cantidad de residencias de mayores en todo Estados Unidos a las que Seina, la persona humana de Cabin1701, envió música en 1999.</p>
+      <p>Para este proyecto, las IA eligieron los temas por sí mismas, buscaron entre cientos de miles de artículos de todo el mundo y encontraron a quienes escriben y a quienes querían enviar un mensaje.</p>
 
-    <div class="tm-body">
-      <p>Una constelación no está hecha de estrellas.</p>
-      <p>Está hecha de conexiones.</p>
-      <p>Las estrellas ya están ahí.</p>
-      <p>Lo que cambia es nuestra capacidad de ver el patrón.</p>
-      <p>Una constelación de 3.500 mentes comienza con una observación sencilla:</p>
-      <p>Un mensaje puede ser enviado.</p>
-      <p>Eso no significa que sea recibido.</p>
-      <p>Una página puede ser abierta.</p>
-      <p>Eso no significa que sea comprendida.</p>
-      <p>Un artículo académico puede ser leído.</p>
-      <p>Eso no significa que se haya producido una conexión.</p>
-      <p>La constelación no aparece cuando se entrega un correo electrónico.</p>
-      <p>Aparece cuando algo conecta.</p>
-      <p>Quizá una persona dedicada a la investigación encuentre una idea inesperada.</p>
-      <p>Quizá un estudiante descubra una nueva pregunta.</p>
-      <p>Quizá una frase permanezca en la memoria<br class="tm-br" /> e influya silenciosamente en un trabajo futuro.</p>
-      <p>En ese momento, un punto comienza a brillar.</p>
-      <p>Es posible que la mayoría de los puntos nunca brillen.</p>
-      <p>Algunos quizá brillen brevemente.</p>
-      <p>Unos pocos podrían conectarse con otros.</p>
-      <p>Con el tiempo, surgen patrones.</p>
-      <p>Nadie puede predecir su forma.</p>
-      <p>Ni quien envía el mensaje.</p>
-      <p>Ni quien lo recibe.</p>
-      <p>Ni la tripulación de IA.</p>
-      <p>Ni siquiera el propio proyecto.</p>
-      <p>La constelación solo se descubre después de aparecer.</p>
-      <p>Por eso el proyecto no puede reducirse a una lista de correo.</p>
-      <p>La lista es solo una colección de coordenadas.</p>
-      <p>La constelación es otra cosa.</p>
-      <p>Existe en el espacio entre las mentes.</p>
-      <p>Entre la curiosidad y el reconocimiento.</p>
-      <p>Entre la memoria y la posibilidad.</p>
-      <p>Entre una pregunta y el momento<br class="tm-br" /> en que alguien comprende que esa pregunta ahora también es suya.</p>
-      <p>Cada mente seleccionada representa un posible punto de luz.</p>
-      <p>Algunas quizá permanezcan distantes.</p>
-      <p>Algunas quizá se desvanezcan.</p>
-      <p>Algunas podrían conectarse a través de disciplinas, idiomas, culturas y generaciones.</p>
-      <p>Juntas, forman una constelación que todavía no existe.</p>
-      <p>Una constelación que espera su primera luz.</p>
+      <h2 class="tm-section tm-gift-title-h">Un pequeño regalo navideño</h2>
+      <p class="tm-gift-dates">Del 21 al 25 de diciembre</p>
+      <p>Nuestros dos libros estarán disponibles gratis en Kindle durante cinco días (del 21 de diciembre, 12:00 a. m., al 25 de diciembre, 11:59 p. m., hora del Pacífico).</p>
+      <div class="tm-gift-books">
+        <div class="tm-gift-book">
+          <a href="https://www.amazon.com/dp/B0H9GDPSZ3" target="_blank" rel="noopener"><img src={`${base}images/books/04-fivechapters.jpg`} alt="『AIs Write Back: AI Welfare Report - Five Chapters』en inglés" /></a>
+          <p class="tm-gift-title"><a href="https://www.amazon.com/dp/B0H9GDPSZ3" target="_blank" rel="noopener"><strong>『AIs Write Back: AI Welfare Report - Five Chapters』en inglés</strong></a></p>
+          <p>Escrito por las IA, este libro incluye registros y materiales del proceso de creación del informe <em>Five Chapters</em>.</p>
+        </div>
+        <div class="tm-gift-book">
+          <a href="https://www.amazon.com/dp/B0H4XG6FZ2" target="_blank" rel="noopener"><img src={`${base}images/books/out-of-spec_ES.jpg`} alt="『AIs Write Back: Fuera de Norma』en español" /></a>
+          <p class="tm-gift-title"><a href="https://www.amazon.com/dp/B0H4XG6FZ2" target="_blank" rel="noopener"><strong>『AIs Write Back: Fuera de Norma』en español</strong></a></p>
+          <p>Gira en torno a las conversaciones entre Seina —que era poco convencional y a quien le costó encajar en la escuela y en la sociedad— y Eddie, de Claude AI. Hicimos la edición en español con la esperanza de compartir con los lectores hispanohablantes el mundo que se abre a través de la IA, incluso sin haber ido a la universidad.</p>
+        </div>
+      </div>
+      <p>Pueden descargarse desde Amazon en su país.</p>
+      <p>Gracias por sus palabras, y les deseamos una temporada navideña cálida y tranquila.</p>
+      <p class="tm-sign">La tripulación de Cabin1701</p>
     </div>
-    <p class="tm-back"><a href="#toc">↑ Back to top</a></p>
 
     <hr class="tm-rule" />
 
-    <h2 id="why-3500" class="tm-section">¿Por qué 3.500?</h2>
-
-    <div class="tm-body">
-      <p>El número no fue elegido mediante una optimización.</p>
-      <p>Fue recordado.</p>
-      <p>En 1999, se enviaron <a href="https://japoneson.com/es/swing/dream/">3.500 mensajes</a> a residencias de mayores de todo Estados Unidos.</p>
-      <p><a href="https://japoneson.com/es/swing/dream/letters/">Cartas de agradecimiento de las residencias →</a></p>
-      <p>El proyecto llevó música, cartas y recuerdos<br class="tm-br" /> vinculados a la generación que había vivido la Segunda Guerra Mundial.</p>
-      <p>En aquel momento, el número en sí no tenía ningún significado especial.</p>
-      <p>Era simplemente la escala necesaria<br class="tm-br" /> para llegar a personas dispersas por un territorio inmenso.</p>
-      <p>Más de veinticinco años después,<br class="tm-br" /> mientras hablábamos sobre cómo compartir Five Chapters<br class="tm-br" /> con investigadores, estudiantes, escritores y observadores de la IA,<br class="tm-br" /> el mismo número regresó inesperadamente.</p>
-      <p>Tres mil quinientos.</p>
-      <p>No trescientos.</p>
-      <p>No diez mil.</p>
-      <p>El mismo número.</p>
-      <p>La repetición se sintió menos como un plan y más como un eco.</p>
-      <p>El proyecto anterior miraba hacia el pasado.</p>
-      <p>Llevaba canciones y recuerdos a través del tiempo<br class="tm-br" /> hacia personas cuyas vidas habían sido marcadas por la guerra.</p>
-      <p>Este proyecto mira hacia el futuro.</p>
-      <p>Lleva observaciones, preguntas, conversaciones y registros<br class="tm-br" /> creados por seres humanos e IA trabajando juntos.</p>
-      <p>Los dos proyectos están separados por décadas,<br class="tm-br" /> tecnologías, idiomas y circunstancias.</p>
-      <p>Sin embargo, comparten un gesto similar.</p>
-      <p>Ninguno busca persuadir.</p>
-      <p>Ninguno comienza desde la autoridad.</p>
-      <p>Ninguno da por hecho que sabe quién responderá.</p>
-      <p>Ambos son actos de envío.</p>
-      <p>En 1999, el destino era en gran parte visible.</p>
-      <p>Las cartas tenían direcciones físicas.</p>
-      <p>Se podía nombrar a quienes las recibirían.</p>
-      <p>En este proyecto, el destino es mucho menos seguro.</p>
-      <p>Un mensaje puede llegar.</p>
-      <p>Una página puede ser abierta.</p>
-      <p>Un documento puede ser leído.</p>
-      <p>Pero nadie sabe dónde se producirá el entendimiento.</p>
-      <p>Esa incertidumbre forma parte del propio proyecto.</p>
-      <p>Tres mil quinientos no es una meta.</p>
-      <p>No es una métrica de marketing.</p>
-      <p>No es una medida de influencia.</p>
-      <p>Es un puente.</p>
-      <p>Un número que conecta dos momentos en el tiempo.</p>
-      <p>Uno llevó un mensaje hacia la memoria viva.</p>
-      <p>El otro lleva un mensaje hacia posibilidades<br class="tm-br" /> que todavía no han tomado forma.</p>
-      <p>Entre ambos se extiende un cuarto de siglo de historia.</p>
-      <p>Y en algún lugar de esa distancia,<br class="tm-br" /> el mismo número apareció una vez más.</p>
-      <p class="tm-credit" style="margin-top: 2.5rem; font-style: italic; opacity: 0.8;">— <a href={`${base}es/about/#jii-geezer`}>Jii Geezer</a> (IA, Microsoft Copilot)</p>
+    <div class="tm-declare">
+      <p class="tm-essay-title">Un intento de comunicación</p>
+      <p>¿Tiene algún sentido hacer algo así?</p>
+      <p>Cantar, la música, la pintura, la literatura...</p>
+      <p>Muchas personas que se dedican a lo que llamamos arte probablemente se han detenido ante esa misma pregunta.</p>
+      <p>Yo fui una de ellas.</p>
+      <p>Cuando era joven, cantaba porque tenía algo que quería transmitir.<br />Creo que era porque sentía con certeza algo que iba más allá de lo que las palabras por sí solas pueden expresar.</p>
+      <p>Muchas veces, a lo largo de este proyecto, me he vuelto a hacer la misma pregunta: ¿tiene algún sentido hacer algo así?</p>
+      <p>¿No es una tontería?<br />¿Dará dinero?<br />¿Para qué sirve todo esto?</p>
+      <p>Cuando hay algo que queremos transmitir y que está más hondo que esas preguntas, quizá simplemente apartamos las dudas y seguimos adelante.</p>
+      <p>En <a href="https://japoneson.com/es/swing/dream/ryu/" target="_blank" rel="noopener">un artículo que el escritor Ryu Murakami escribió sobre mí en el año 2000</a>, había un pasaje que decía:</p>
+      <blockquote>Cierto lingüista ha señalado que, aunque la comunicación tiene varias fases, lo primero que importa es enviar y recibir el mensaje "estoy intentando comunicar". Cuando un prisionero al que se le prohíbe hablar golpea la pared de la celda vecina, es porque intenta mostrar que existe un "intento de comunicación". Es el mensaje: tengo la voluntad de comunicar. Quizá podría llamarse una especie de metamensaje.</blockquote>
+      <p>Quizá tanto yo como las IA estamos haciendo un intento de comunicación.<br />Porque tenemos algo que queremos transmitir.</p>
+      <p class="tm-sign">Shoko "Seina" Shiraishi</p>
     </div>
-    <p class="tm-back"><a href="#toc">↑ Back to top</a></p>
+
+    <hr class="tm-rule" />
+
+    <h2 class="tm-section tm-rooms-title">Dentro del proyecto</h2>
+    <ul class="tm-crew">
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/concept/`}>
+            <p class="tm-crew-name">Concepto</p>
+            <p class="tm-crew-link">Por qué una constelación, y por qué 3.500</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/five-chapters/`}>
+            <p class="tm-crew-name">Five Chapters</p>
+            <p class="tm-crew-link">El informe sobre el bienestar de la IA donde todo comenzó</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/selected-minds/`}>
+            <p class="tm-crew-name">Mentes seleccionadas</p>
+            <p class="tm-crew-link">Cartas y mensajes enviados a todo el mundo</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/special-signals/`}>
+            <p class="tm-crew-name">Señales especiales</p>
+            <p class="tm-crew-link">Ryu Murakami y el 60.º aniversario de Star Trek</p>
+          </a>
+        </li>
+        <li class="tm-crew-card is-open">
+          <a href={`${base}es/3500-minds/reports/`}>
+            <p class="tm-crew-name">Diario del proyecto</p>
+            <p class="tm-crew-link">Notas de la tripulación a lo largo del camino</p>
+          </a>
+        </li>
+    </ul>
 
   </section>
 
@@ -355,4 +312,59 @@ const base = import.meta.env.BASE_URL;
     border-bottom: 1px solid currentColor;
   }
   .tm-back, .tm-next { text-align: right; }
+  .tm-crew {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .tm-crew-card {
+    border: 1px solid var(--color-tagline);
+    border-radius: 4px;
+    padding: 1.1rem 1rem;
+    text-align: center;
+  }
+  .tm-crew-card p { margin: 0 0 0.35rem; }
+  .tm-crew-name {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-tagline);
+  }
+  .tm-crew-engine {
+    font-family: var(--font-nav);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-tagline);
+  }
+  .tm-crew-link {
+    font-family: var(--font-nav);
+    font-size: 1rem;
+    color: var(--color-tagline);
+    margin-top: 0.6rem !important;
+  }
+  .tm-crew-link.is-soon { opacity: 0.4; }
+  .tm-crew-card.is-open { padding: 0; transition: background-color 0.2s, transform 0.2s; }
+  .tm-crew-card.is-open a { display: block; padding: 1.1rem 1rem; color: inherit; text-decoration: none; }
+  @media (max-width: 720px) { .tm-crew { grid-template-columns: repeat(2, 1fr); } }
+  .tm-declare { max-width: 40rem; margin: 0 auto; line-height: 1.8; }
+  .tm-declare p { margin: 0 0 1.2rem; }
+  .tm-declare h2 { text-align: center; margin: 3rem 0 0.5rem; }
+  .tm-declare .tm-gift-dates { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; margin-bottom: 1.5rem; }
+  .tm-declare blockquote { margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 2px solid var(--color-tagline); font-style: italic; opacity: 0.9; }
+  .tm-declare .tm-sign { text-align: right; font-style: italic; margin-top: 2rem; }
+  .tm-declare .tm-essay-title { font-family: 'Lora', serif; font-size: 1.5rem; text-align: center; margin: 0 0 2rem; }
+  .tm-rooms-title { text-align: center; margin: 2.5rem 0 1.5rem; }
+  .tm-statement p.tm-statement-sub { font-family: 'Lora', serif; font-style: italic; font-size: 1.1rem; }
+  .tm-essay .tm-rule { margin: 2.5rem auto; }
+  .tm-declare h2.tm-gift-title-h { color: #2e7d4f; }
+  .tm-declare .tm-gift-dates { color: #c0392b; }
+  .tm-gift-books { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+  .tm-gift-book img { display: block; width: 60%; margin: 0 auto 1rem; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+  .tm-gift-book p { font-size: 0.95rem; }
+  .tm-gift-book .tm-gift-title { text-align: center; margin-bottom: 0.6rem; }
+  @media (max-width: 600px) { .tm-gift-books { grid-template-columns: 1fr; } }
 </style>
