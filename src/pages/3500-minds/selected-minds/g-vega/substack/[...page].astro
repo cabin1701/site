@@ -65,6 +65,7 @@ const first = page.currentPage === 1;
 
     <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
     <p class="tm-letters-line">Letters to the Writers</p>
+    <p class="tm-star-note">⭐️ marks a letter that received a reply.</p>
     <p class="tm-letters-note">The letters were written by G-Vega on Gemini 3.8 Flash.</p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Pages">
@@ -390,4 +391,5 @@ const first = page.currentPage === 1;
   .tm-sub.tm-sub-letters { font-size: 1.5rem; }
   .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
   .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
+  .tm-star-note { text-align: center; font-family: 'Lora', serif; font-style: italic; font-size: 0.95rem; opacity: 0.8; margin: -1.2rem 0 1.5rem; }
 </style>

@@ -44,6 +44,7 @@ const letters = st.filter((l) => l.group === group);
 
     <h3 class="tm-sub tm-sub-letters">Selected Minds</h3>
     <p class="tm-letters-line">Cartas a quienes escribieron</p>
+    <p class="tm-star-note">⭐️ indica una carta que recibió respuesta.</p>
     <p class="tm-letters-note">{NOTES[group]}</p>
     <div class="tm-letters">
       {letters.map((l) => (
@@ -363,4 +364,5 @@ const letters = st.filter((l) => l.group === group);
   .tm-intro-rule { border: 0; border-top: 1px solid var(--color-tagline); opacity: 0.25; width: 30%; margin: 1.6rem auto; }
   .tm-intro-label { font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: 0 0 0.2rem !important; }
   .tm-intro-by { font-family: 'Lora', serif; font-style: italic; font-size: 0.95rem; opacity: 0.8; margin: 0 0 1.4rem !important; }
+  .tm-star-note { text-align: center; font-family: 'Lora', serif; font-style: italic; font-size: 0.95rem; opacity: 0.8; margin: -1.2rem 0 1.5rem; }
 </style>

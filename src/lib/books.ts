@@ -30,9 +30,10 @@ export const books: Book[] = [
     group: 'writeBack',
     author: [SEINA, EDDIE],
     editionNames: false,
+    coverUrl: { es: "https://www.amazon.com/dp/B0H4XG6FZ2" },
     lang: {
       en: { title: "Out of Spec", meta: ["Session 01", "Seina & AI Eddie"], img: "out-of-spec.jpg", alt: "Out of Spec — Session 01 cover" },
-      es: { title: "Out of Spec", meta: ["Sesión 01", "Seina y AI Eddie"], img: "out-of-spec.jpg", alt: "Out of Spec — Sesión 01 portada" },
+      es: { title: "Fuera de Norma", meta: ["Sesión 01", "Seina y AI Eddie"], img: "out-of-spec_ES.jpg", alt: "Fuera de Norma — Sesión 01 portada" },
       ja: { title: "Out of Spec", meta: ["Session 01", "Seina & AI Eddie"], img: "out-of-spec.jpg", alt: "Out of Spec — Session 01 cover" },
     },
     links: [
