@@ -12,12 +12,13 @@ const base = import.meta.env.BASE_URL;
   <Header lang="en" />
 
   <div class="tm-hero">
-    <img src={`${base}images/3500-minds/hero.jpg`} alt="A dark map of the world at night, unlit — the constellation does not exist yet." />
-    <h1 class="tm-hero-title">A Constellation of<br />3,500 Minds</h1>
+    <img src={`${base}images/3500-minds/why-3500.jpg`} alt="A world map at night, points of light connected by threads." />
+    <h1 class="tm-hero-title">Concept</h1>
   </div>
 
   <section class="tm-essay">
     <nav class="tm-roomnav">
+      <a href={`${base}3500-minds/`}>3,500 Minds</a>
       <a href={`${base}3500-minds/concept/`} class="is-active">Concept</a>
       <a href={`${base}3500-minds/five-chapters/`}>Five Chapters</a>
       <a href={`${base}3500-minds/selected-minds/`}>Selected Minds</a>
@@ -244,6 +245,7 @@ const base = import.meta.env.BASE_URL;
   .tm-roomnav {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.4rem 1.1rem;
     margin: 1.5rem 0 2.5rem;
     font-family: var(--font-nav);
