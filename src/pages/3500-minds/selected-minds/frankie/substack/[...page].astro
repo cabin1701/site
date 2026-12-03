@@ -90,7 +90,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{star(l.id)}{l.title}</h4>
           <p class="tm-letter-meta">{[l.date, l.media].filter((x) => x && x !== '（不明）').join(' · ')}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message, 'Frankie')} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, l.signer ?? 'Frankie')} />
         </article>
       ))}
     </div>
