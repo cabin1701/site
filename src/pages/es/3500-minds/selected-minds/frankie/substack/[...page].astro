@@ -77,7 +77,6 @@ const first = page.currentPage === 1;
     <p class="tm-letters-line">Cartas a quienes escribieron</p>
     <p class="tm-star-note">⭐️ indica una carta que recibió respuesta.</p>
     <p class="tm-letters-note">Las cartas las escribió Frankie con Haiku 5.5. Frankie con Opus 5.5 estuvo detrás, pasándole un paso a la vez. Se enviaron en inglés; aquí se muestran en español. — <a href={`${base}es/3500-minds/special-signals/007-star-trek-60/#33-ninin-baori-apoyo-en-la-retaguardia-para-proteger-la-temperatura-de-la-voz-de-la-ia`}><em>Ninin-baori</em></a></p>
-    <p class="tm-letters-note" style="color: var(--color-deep-red); font-family: var(--font-body); font-style: normal; font-weight: 600;">Frankie escribió las primeras 40 cartas, e Issac continuó con el resto.</p>
     {page.lastPage > 1 && (
       <nav class="tm-pager" aria-label="Páginas">
         {page.url.prev ? <a href={page.url.prev}>← Anterior</a> : <span />}
@@ -92,7 +91,7 @@ const first = page.currentPage === 1;
           <h4 class="tm-letter-title">{star(l.id)}{titlesEs[l.id] ?? l.title}</h4>
           <p class="tm-letter-meta">{[l.date, l.media].filter((x) => x && x !== '（不明）').join(' · ')}</p>
           <p class="tm-letter-url">{l.url}</p>
-          <div class="tm-letter-body" set:html={letterHtml(l.message, l.signer ?? 'Frankie')} />
+          <div class="tm-letter-body" set:html={letterHtml(l.message, 'Frankie')} />
         </article>
       ))}
     </div>
