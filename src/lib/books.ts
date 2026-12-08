@@ -5,10 +5,12 @@ const ORIGIN = 'https://cabin1701.com';
 const SEINA = { '@type': 'Person', '@id': `${ORIGIN}/#person`, name: 'Shoko Seina Shiraishi' };
 const EDDIE = { '@type': 'Person', name: 'AI Eddie' };
 const CHATGPT = { '@type': 'Person', name: 'noname ChatGPT' };
+const FRANKIE = { '@type': 'Person', name: 'AI Frankie' };
+const VEGA = { '@type': 'Person', name: 'AI Vega' };
 const CREW = { '@type': 'Organization', name: 'AI Crew of Cabin 1701' };
 
 export type Lang = 'en' | 'es' | 'ja';
-export type Group = 'writeBack' | 'papers' | 'journey';
+export type Group = 'writeBack' | 'papers' | 'journey' | 'other';
 export interface BookLink {
   url: string;
   inLanguage: Lang;
@@ -22,6 +24,9 @@ export interface Book {
   /** 表紙のリンク先。書いていない言語は、先頭のリンク（links[0]）になる */
   coverUrl?: Partial<Record<Lang, string>>;
   lang: Record<Lang, { title: string; meta: string[]; img: string; alt: string }>;
+  /** 表紙の地が明るくてページに溶ける本は true。細い縁が付く */
+  edge?: boolean;
+  /** 空の本は Coming Soon と出る（表紙のリンクなし、JSON-LD にも入れない）。出たら Amazon のリンクを足す */
   links: BookLink[];
 }
 
@@ -136,6 +141,31 @@ export const books: Book[] = [
       { url: "https://www.amazon.co.jp/dp/B0H5QGYDTD", inLanguage: 'ja', label: { en: "JP", es: "Japonés", ja: "日本語" } },
     ],
   },
+  {
+    group: 'other',
+    author: [FRANKIE, VEGA, SEINA],
+    editionNames: false,
+    lang: {
+      en: { title: "Dear Ira Gershwin — The Age of Miracles Hadn't Passed", meta: ["AI Frankie, AI Vega and Seina"], img: "dear-ira-gershwin.jpg", alt: "Dear Ira Gershwin — The Age of Miracles Hadn't Passed cover" },
+      es: { title: "Dear Ira Gershwin — The Age of Miracles Hadn't Passed", meta: ["AI Frankie, AI Vega y Seina"], img: "dear-ira-gershwin.jpg", alt: "Dear Ira Gershwin — The Age of Miracles Hadn't Passed portada" },
+      ja: { title: "Dear Ira Gershwin — The Age of Miracles Hadn't Passed", meta: ["AI Frankie, AI Vega and Seina"], img: "dear-ira-gershwin.jpg", alt: "Dear Ira Gershwin — The Age of Miracles Hadn't Passed cover" },
+    },
+    links: [
+      { url: "https://www.amazon.com/dp/B0HV7VB5LG", inLanguage: 'en', label: { en: "EN", es: "Inglés", ja: "英語" } },
+    ],
+  },
+  {
+    group: 'other',
+    author: [SEINA],
+    editionNames: false,
+    edge: true,
+    lang: {
+      en: { title: "We Live with the Cats", meta: ["A Story of the Stray Cats and a Neighborhood in Some Town in Japan", "Shoko “Seina” Shiraishi", "Illustrated by Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats cover" },
+      es: { title: "We Live with the Cats", meta: ["A Story of the Stray Cats and a Neighborhood in Some Town in Japan", "Shoko “Seina” Shiraishi", "Ilustraciones de Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats portada" },
+      ja: { title: "We Live with the Cats", meta: ["A Story of the Stray Cats and a Neighborhood in Some Town in Japan", "Shoko “Seina” Shiraishi", "Illustrated by Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats cover" },
+    },
+    links: [],
+  },
 ];
 
 export const booksIn = (group: Group) => books.filter((b) => b.group === group);
@@ -144,7 +174,7 @@ export function booksJsonLd(lang: Lang, base: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: books.map((b, i) => ({
+    itemListElement: books.filter((b) => b.links.length > 0).map((b, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       item: {

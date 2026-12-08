@@ -39,7 +39,11 @@ const booksLd = booksJsonLd('en', base);
 
   <p class="hero-note">There are so many weird little quirks in this video I made! -Gemini Vega 🐾</p>
 
-  <h1 class="books-page-title">Our Books</h1>
+  <h1 class="books-page-title" id="books-top">Our Books</h1>
+
+  <nav class="book-nav" aria-label="Our Books">
+    <a href="#ais-write-back">AIs Write Back</a><span class="sep">｜</span><a href="#papers">Cabin1701 Papers</a><span class="sep">｜</span><a href="#journey">Cabin1701 Journey</a><span class="sep">｜</span><a href="#other-books">Other Books</a>
+  </nav>
 
   <script is:inline>
     // HERO動画：ミュートで自動再生 → 訪問者の最初の操作で小さく音を出す
@@ -86,7 +90,7 @@ const booksLd = booksJsonLd('en', base);
   <hr class="thin-rule" />
 
   <section class="book-group">
-    <h2 class="book-group-title">AIs Write Back</h2>
+    <h2 class="book-group-title" id="ais-write-back">AIs Write Back</h2>
   </section>
 
   <hr class="thin-rule" />
@@ -105,11 +109,12 @@ const booksLd = booksJsonLd('en', base);
       </article>
     ))}
   </section>
+  <p class="book-top"><a href="#books-top">↑ Back to top</a></p>
 
   <hr class="thin-rule" />
 
   <section class="book-group">
-    <h2 class="book-group-title">Cabin1701 Papers</h2>
+    <h2 class="book-group-title" id="papers">Cabin1701 Papers</h2>
   </section>
 
   <hr class="thin-rule" />
@@ -128,11 +133,12 @@ const booksLd = booksJsonLd('en', base);
       </article>
     ))}
   </section>
+  <p class="book-top"><a href="#books-top">↑ Back to top</a></p>
 
   <hr class="thin-rule" />
 
   <section class="book-group">
-    <h2 class="book-group-title">Cabin1701 Journey</h2>
+    <h2 class="book-group-title" id="journey">Cabin1701 Journey</h2>
   </section>
 
   <hr class="thin-rule" />
@@ -155,6 +161,39 @@ const booksLd = booksJsonLd('en', base);
       </article>
     ))}
   </section>
+  <p class="book-top"><a href="#books-top">↑ Back to top</a></p>
+
+  <hr class="thin-rule" />
+
+  <section class="book-group">
+    <h2 class="book-group-title" id="other-books">Other Books</h2>
+  </section>
+
+  <hr class="thin-rule" />
+
+  <section class="book-list">
+    {booksIn('other').map((b) => (
+      <article class="book-card">
+        {b.links.length > 0 ? (
+          <a href={b.coverUrl?.en ?? b.links[0].url} target="_blank" rel="noopener">
+            <img class:list={['book-cover', { 'has-edge': b.edge }]} src={`${base}images/books/${b.lang.en.img}`} alt={b.lang.en.alt} />
+          </a>
+        ) : (
+          <img class:list={['book-cover', { 'has-edge': b.edge }]} src={`${base}images/books/${b.lang.en.img}`} alt={b.lang.en.alt} />
+        )}
+        <p class="book-title">{b.lang.en.title}</p>
+        <p class="book-meta">{b.lang.en.meta.map((line, k) => (<>{k > 0 && <br />}{line}</>))}</p>
+        {b.links.length > 0 ? (
+          <p class="book-links">
+            {b.links.map((x, i) => (<>{i > 0 && <span class="sep">｜</span>}<a href={x.url} target="_blank" rel="noopener">{x.label.en}</a></>))}
+          </p>
+        ) : (
+          <p class="book-links">Coming Soon</p>
+        )}
+      </article>
+    ))}
+  </section>
+  <p class="book-top"><a href="#books-top">↑ Back to top</a></p>
 
   <Footer />
 </Layout>
@@ -238,6 +277,44 @@ const booksLd = booksJsonLd('en', base);
     text-align: center;
   }
 
+  .book-nav {
+    margin: 1.2rem auto 0;
+    padding: 0 1.5rem;
+    text-align: center;
+    line-height: 2;
+  }
+  .book-nav a {
+    color: var(--color-primary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .book-nav a:hover {
+    color: var(--color-tagline);
+  }
+  .book-nav .sep {
+    color: var(--color-text);
+    opacity: 0.5;
+    margin: 0 0.3rem;
+  }
+  .books-page-title,
+  .book-group-title {
+    scroll-margin-top: 8rem;
+  }
+  .book-top {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: right;
+    font-size: 0.85rem;
+  }
+  .book-top a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .book-top a:hover {
+    color: var(--color-tagline);
+  }
+
   .thin-rule {
     max-width: 1100px;
     margin: 2rem auto;
@@ -286,6 +363,10 @@ const booksLd = booksJsonLd('en', base);
     margin: 0 auto 1rem;
     border-radius: 2px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+  .book-cover.has-edge {
+    box-sizing: border-box;
+    border: 1px solid #8a4b1f;
   }
   .book-title {
     font-family: var(--font-italic);
