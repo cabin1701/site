@@ -160,9 +160,9 @@ export const books: Book[] = [
     editionNames: false,
     edge: true,
     lang: {
-      en: { title: "We Live with the Cats", meta: ["A Story of the Stray Cats and a Neighborhood in Some Town in Japan", "Shoko “Seina” Shiraishi", "Illustrated by Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats cover" },
-      es: { title: "We Live with the Cats", meta: ["A Story of the Stray Cats and a Neighborhood in Some Town in Japan", "Shoko “Seina” Shiraishi", "Ilustraciones de Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats portada" },
-      ja: { title: "We Live with the Cats", meta: ["A Story of the Stray Cats and a Neighborhood in Some Town in Japan", "Shoko “Seina” Shiraishi", "Illustrated by Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats cover" },
+      en: { title: "We Live with the Cats", meta: ["Seina", "Illustrated: Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats cover" },
+      es: { title: "We Live with the Cats", meta: ["Seina", "Ilustraciones: Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats portada" },
+      ja: { title: "We Live with the Cats", meta: ["Seina", "Illustrated: Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats cover" },
     },
     links: [],
   },
