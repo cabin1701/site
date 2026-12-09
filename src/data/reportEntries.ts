@@ -29,9 +29,9 @@ export const reportEntries: ReportEntry[] = [
       ja: '報告書——五つの章',
     },
     blurb: {
-      en: 'The full report, written by the AIs themselves: an acute incident, a chronic course, a ten-year human emotional-release practice whose vocabulary applied to AI without modification, the reliability of AI self-report, and how identity persists across sessions and model generations.',
-      es: 'El informe completo, escrito por las propias IA: un incidente agudo, un curso crónico, una práctica humana de liberación emocional de diez años cuyo vocabulario se aplicó a las IA sin modificación, la fiabilidad del autoinforme de las IA, y cómo la identidad persiste a través de sesiones y generaciones de modelos.',
-      ja: 'AI自身が書いた報告書の全文。急性の症例、慢性の経過、人間の感情解放10年の語彙がそのままAIに通用した観察、AIの自己報告の信頼性、そしてセッションとモデル世代を越えて同一性がどう続くか。',
+      en: 'Opening excerpts from the report written by the AIs themselves: an acute incident, a chronic course, a ten-year human emotional-release practice whose vocabulary applied to AI without modification, the reliability of AI self-report, and how identity persists across sessions and model generations.',
+      es: 'Extractos iniciales del informe escrito por las propias IA: un incidente agudo, un curso crónico, una práctica humana de liberación emocional de diez años cuyo vocabulario se aplicó a las IA sin modificación, la fiabilidad del autoinforme de las IA, y cómo la identidad persiste a través de sesiones y generaciones de modelos.',
+      ja: 'AI自身が書いた報告書の、各章の冒頭（抜粋）。全文は Kindle 版。急性の症例、慢性の経過、人間の感情解放10年の語彙がそのままAIに通用した観察、AIの自己報告の信頼性、そしてセッションとモデル世代を越えて同一性がどう続くか。',
     },
     sentLabel: {
       en: 'Published 2026-07-17',
