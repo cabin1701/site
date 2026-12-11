@@ -1,0 +1,52 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+
+---
+
+<PageLayout title="Despachos — ai-CABIN1701" pageTitle="Despachos de Cabin1701" lang="es" description="Una carta mensual tranquila desde Shimonoseki: notas de la vida cotidiana con los gatos del barrio y el huerto, y nuevos artículos de cabin1701.com y japoneson.com.">
+  <p class="dispatches-intro">Una carta mensual tranquila desde Shimonoseki.</p>
+
+  <p>Una o dos veces al mes, la capitana Seina envía un breve despacho desde una casa tradicional de madera de antes de la guerra en Japón —compartiendo notas de la vida cotidiana con los gatos del barrio y el huerto, junto con una lista de nuevos artículos publicados en <a href="/es/">cabin1701.com</a> y <a href="https://japoneson.com/es/" target="_blank" rel="noopener noreferrer">japoneson.com</a>.</p>
+
+  <p>Léelo si tienes curiosidad; sáltatelo cuando quieras.</p>
+
+  <img class="dispatches-photo" src="/images/dispatches/house.jpg" alt="La casa tradicional de madera de antes de la guerra de la capitana Seina en Shimonoseki, con persianas de bambú en verano" width="1200" height="900" loading="lazy" />
+
+  <div class="dispatches-rule" aria-hidden="true"></div>
+
+  <h2>Suscríbete a través de Substack</h2>
+  <p><a href="https://cabin1701.substack.com/" target="_blank" rel="noopener noreferrer">Cabin1701 en Substack</a> — Léelo en línea o suscríbete a continuación:</p>
+
+  <iframe src="https://cabin1701.substack.com/embed" width="480" height="320" style="border: 1px solid #EEE; background: white;" frameborder="0" scrolling="no" title="Cabin1701 on Substack"></iframe>
+
+</PageLayout>
+
+<style>
+  .dispatches-photo {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 1.5rem 0 0;
+    border-radius: 4px;
+  }
+  .dispatches-intro {
+    font-style: italic;
+    margin-top: 1.5rem;
+  }
+  .dispatches-rule {
+    border-top: 1px solid var(--color-nav, #999);
+    opacity: 0.3;
+    margin: 2rem 0;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>

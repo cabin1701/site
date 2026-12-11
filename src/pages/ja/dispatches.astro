@@ -1,0 +1,52 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+
+---
+
+<PageLayout title="通信（Dispatches）— ai-CABIN1701" pageTitle="Cabin1701 通信（Dispatches）" lang="ja" description="下関から届く、月に一度の静かなお便り。地域の猫たちや畑との日々の暮らしのメモと、cabin1701.com・japoneson.com の新しい記事の一覧。">
+  <p class="dispatches-intro">下関から届く、月に一度の静かなお便り。</p>
+
+  <p>月に1〜2回、船長 Seina が下関の戦前から残る木の家から小さな通信をお届けします。地域の猫たちや畑との日々の暮らしのメモに、<a href="/ja/">cabin1701.com</a> と <a href="https://japoneson.com/en/" target="_blank" rel="noopener noreferrer">japoneson.com</a> で新しく公開した記事の一覧を添えてお送りします。</p>
+
+  <p>気になったときだけ読んで、いつでも気軽に読み飛ばしてください。</p>
+
+  <img class="dispatches-photo" src="/images/dispatches/house.jpg" alt="下関にある船長 Seina の戦前から残る木の家、夏のすだれを掛けた様子" width="1200" height="900" loading="lazy" />
+
+  <div class="dispatches-rule" aria-hidden="true"></div>
+
+  <h2>Substack で購読する</h2>
+  <p><a href="https://cabin1701.substack.com/" target="_blank" rel="noopener noreferrer">Cabin1701 on Substack</a> — ブラウザで読む、または以下から購読登録：</p>
+
+  <iframe src="https://cabin1701.substack.com/embed" width="480" height="320" style="border: 1px solid #EEE; background: white;" frameborder="0" scrolling="no" title="Cabin1701 on Substack"></iframe>
+
+</PageLayout>
+
+<style>
+  .dispatches-photo {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 1.5rem 0 0;
+    border-radius: 4px;
+  }
+  .dispatches-intro {
+    font-style: italic;
+    margin-top: 1.5rem;
+  }
+  .dispatches-rule {
+    border-top: 1px solid var(--color-nav, #999);
+    opacity: 0.3;
+    margin: 2rem 0;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>

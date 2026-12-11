@@ -67,13 +67,13 @@ const t = lang === 'es'
       <li><a href={`${base}contact/`}>{t.contact}</a></li>
       <li><a href={`${prefix}privacy/`}>{t.privacy}</a></li>
       <li><a href={`${prefix}terms/`}>{t.terms}</a></li>
+      <li class="footer-substack"><a href="https://cabin1701.substack.com" target="_blank" rel="noopener noreferrer"><img src={`${base}images/substack/substack-wordmark.png`} alt="Cabin1701 on Substack" width="64" height="11" loading="lazy" /></a></li>
     </ul>
 
     <a href={japonesonHref} target="_blank" rel="noopener noreferrer" class="footer-japoneson-strip">
       <img class="strip-blue" src={`${base}images/japoneson/shoko05-blue.jpg`} alt={t.seinaSite} loading="lazy" />
       <img class="strip-red" src={`${base}images/japoneson/shoko05-red.jpg`} alt="" loading="lazy" />
-    </a>
-  </div>
+    </a>  </div>
 
   <p class="footer-copy">Copyright © {year} ai-CABIN1701</p>
 </footer>
@@ -83,6 +83,19 @@ const t = lang === 'es'
     max-width: 1280px;
     margin: 1rem auto 0;
     padding: 0 1.5rem 3rem;
+  }
+
+  .footer-substack a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .footer-substack img {
+    width: 64px;
+    height: auto;
+    transition: opacity 0.2s ease;
+  }
+  .footer-substack:hover img {
+    opacity: 0.75;
   }
 
   .footer-rule {

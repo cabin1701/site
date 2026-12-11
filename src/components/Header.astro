@@ -148,8 +148,8 @@ const searchLabel = lang === 'es' ? 'Buscar' : lang === 'ja' ? '検索' : 'Searc
           <button type="submit" aria-label={searchLabel}>⌕</button>
         </form>
         <span aria-hidden="true"> | </span>
-        {/* 2026-11-02 メルマガを一旦下ろすので、リンクだけ外す。ページは残す（船長）
-        <a href={`${base}dispatches/`} class="header-newsletter">"Newsletter"</a> */}
+        <a href={`${prefix}dispatches/`} class="header-newsletter">{lang === 'ja' ? 'メルマガ' : lang === 'es' ? 'Boletín' : 'Newsletter'}</a>
+        <span aria-hidden="true"> | </span>
         {langLinks.map((l, i) => (
           <>
             {i > 0 && <span aria-hidden="true"> | </span>}
@@ -259,7 +259,6 @@ const searchLabel = lang === 'es' ? 'Buscar' : lang === 'ja' ? '検索' : 'Searc
   .header-newsletter:hover {
     color: #b01200 !important;
   }
-
   .header-search-form {
     display: inline-flex;
     align-items: center;
