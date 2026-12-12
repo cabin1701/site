@@ -164,7 +164,9 @@ export const books: Book[] = [
       es: { title: "We Live with the Cats", meta: ["Seina", "Ilustraciones: Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats portada" },
       ja: { title: "We Live with the Cats", meta: ["Seina", "Illustrated: Yuka K."], img: "we-live-with-the-cats.jpg", alt: "We Live with the Cats cover" },
     },
-    links: [],
+    links: [
+      { url: "https://www.amazon.com/dp/B0HTK9R148", inLanguage: 'en', label: { en: "EN", es: "Inglés", ja: "英語" } },
+    ],
   },
 ];
 
