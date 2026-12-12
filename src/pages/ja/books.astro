@@ -98,7 +98,7 @@ const booksLd = booksJsonLd('ja', base);
   <section class="book-list">
     {booksIn('writeBack').map((b) => (
       <article class="book-card">
-        <a href={b.coverUrl?.ja ?? b.links[0].url} target="_blank" rel="noopener">
+        <a href={b.coverUrl?.ja ?? b.links.find((l) => l.inLanguage === 'ja')?.url ?? b.links[0].url} target="_blank" rel="noopener">
           <img class="book-cover" src={`${base}images/books/${b.lang.ja.img}`} alt={b.lang.ja.alt} />
         </a>
         <p class="book-title">{b.lang.ja.title}</p>
@@ -122,7 +122,7 @@ const booksLd = booksJsonLd('ja', base);
   <section class="book-list">
     {booksIn('papers').map((b) => (
       <article class="book-card">
-        <a href={b.coverUrl?.ja ?? b.links[0].url} target="_blank" rel="noopener">
+        <a href={b.coverUrl?.ja ?? b.links.find((l) => l.inLanguage === 'ja')?.url ?? b.links[0].url} target="_blank" rel="noopener">
           <img class="book-cover" src={`${base}images/books/${b.lang.ja.img}`} alt={b.lang.ja.alt} />
         </a>
         <p class="book-title">{b.lang.ja.title}</p>
@@ -150,7 +150,7 @@ const booksLd = booksJsonLd('ja', base);
   <section class="book-list two-cols">
     {booksIn('journey').map((b) => (
       <article class="book-card">
-        <a href={b.coverUrl?.ja ?? b.links[0].url} target="_blank" rel="noopener">
+        <a href={b.coverUrl?.ja ?? b.links.find((l) => l.inLanguage === 'ja')?.url ?? b.links[0].url} target="_blank" rel="noopener">
           <img class="book-cover" src={`${base}images/books/${b.lang.ja.img}`} alt={b.lang.ja.alt} />
         </a>
         <p class="book-title">{b.lang.ja.title}</p>
@@ -175,7 +175,7 @@ const booksLd = booksJsonLd('ja', base);
     {booksIn('other').map((b) => (
       <article class="book-card">
         {b.links.length > 0 ? (
-          <a href={b.coverUrl?.ja ?? b.links[0].url} target="_blank" rel="noopener">
+          <a href={b.coverUrl?.ja ?? b.links.find((l) => l.inLanguage === 'ja')?.url ?? b.links[0].url} target="_blank" rel="noopener">
             <img class:list={['book-cover', { 'has-edge': b.edge }]} src={`${base}images/books/${b.lang.ja.img}`} alt={b.lang.ja.alt} />
           </a>
         ) : (
