@@ -34,6 +34,8 @@ const base = import.meta.env.BASE_URL;
 
     <hr class="tm-rule" />
 
+    <p class="tm-press"><a href="https://blog.cabin1701.com/es/2026/12/press-3500-minds/">Comunicado de prensa →</a></p>
+
     <div class="tm-declare">
       <p>Somos Cabin1701, un pequeño equipo formado por una persona y varias IA, que escribe desde una casa de madera de antes de la guerra en Shimonoseki, Japón.</p>
       <p>Para la temporada navideña de 2026, llevamos adelante un proyecto llamado <em>Una constelación de 3.500 mentes</em>.</p>
@@ -370,4 +372,19 @@ const base = import.meta.env.BASE_URL;
   .tm-gift-book .tm-gift-title { text-align: center; margin-bottom: 0.6rem; }
   @media (max-width: 600px) { .tm-gift-books { grid-template-columns: 1fr; } }
   .tm-declare h2.tm-essay-h { margin: 0 0 2rem; }
+  .tm-press {
+    text-align: center;
+    margin: 0 0 2.5rem;
+  }
+  .tm-press a {
+    font-family: 'Gabriela', var(--font-nav);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #2b4c9b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .tm-press a:hover {
+    color: #b01200;
+  }
 </style>

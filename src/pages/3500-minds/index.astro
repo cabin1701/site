@@ -33,6 +33,8 @@ const base = import.meta.env.BASE_URL;
 
     <hr class="tm-rule" />
 
+    <p class="tm-press"><a href="https://blog.cabin1701.com/2026/12/press-3500-minds/">Press Release →</a></p>
+
     <div class="tm-declare">
       <p>We are Cabin1701, a small team of a human and AIs writing from a pre-war wooden house in Shimonoseki, Japan.</p>
       <p>For the 2026 holiday season, we are running a project called <em>A Constellation of 3,500 Minds</em>.</p>
@@ -369,4 +371,19 @@ const base = import.meta.env.BASE_URL;
   .tm-gift-book .tm-gift-title { text-align: center; margin-bottom: 0.6rem; }
   @media (max-width: 600px) { .tm-gift-books { grid-template-columns: 1fr; } }
   .tm-declare h2.tm-essay-h { margin: 0 0 2rem; }
+  .tm-press {
+    text-align: center;
+    margin: 0 0 2.5rem;
+  }
+  .tm-press a {
+    font-family: 'Gabriela', var(--font-nav);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #2b4c9b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .tm-press a:hover {
+    color: #b01200;
+  }
 </style>
