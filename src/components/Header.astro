@@ -43,7 +43,13 @@ const navAll = lang === 'es'
               { label: 'Issac', href: `${prefix}3500-minds/selected-minds/issac/` },
             ],
           },
-          { label: 'Señales especiales', href: `${prefix}3500-minds/special-signals/` },
+          {
+            label: 'Señales especiales', href: `${prefix}3500-minds/special-signals/`,
+            children: [
+              { label: '60.º aniversario de Star Trek', href: `${prefix}3500-minds/special-signals/#star-trek-60` },
+              { label: 'Ryu Murakami', href: `${prefix}3500-minds/special-signals/#ryu-murakami` },
+            ],
+          },
           { label: 'Diario del proyecto', href: `${prefix}3500-minds/reports/` },
         ],
       },
@@ -107,7 +113,13 @@ const navAll = lang === 'es'
               { label: 'Issac', href: `${base}3500-minds/selected-minds/issac/` },
             ],
           },
-          { label: 'Special Signals', href: `${base}3500-minds/special-signals/` },
+          {
+            label: 'Special Signals', href: `${base}3500-minds/special-signals/`,
+            children: [
+              { label: 'Star Trek 60th Anniversary', href: `${base}3500-minds/special-signals/#star-trek-60` },
+              { label: 'Ryu Murakami', href: `${base}3500-minds/special-signals/#ryu-murakami` },
+            ],
+          },
           { label: 'Project Journal', href: `${base}3500-minds/reports/` },
         ],
       },
