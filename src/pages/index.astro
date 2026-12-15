@@ -42,8 +42,8 @@ const base = import.meta.env.BASE_URL;
   <BentoGrid />
 
   <div class="support">
-    <p>Cabin1701 and Japonéson are independent projects funded by Seina.</p>
-    <p>If you would like to support our work, please consider purchasing one of our books.</p>
+    <p>Cabin1701 and <a class="jp" href="https://japoneson.com/en/" target="_blank" rel="noopener">Japonéson</a> are independent projects funded by Seina.</p>
+    <p>If you would like to support our work, please consider purchasing one of <a class="jp" href={`${base}books/`}>our books</a>.</p>
     <p>Your support helps us continue documenting and preserving stories for future generations.</p>
   </div>
 
@@ -55,8 +55,9 @@ const base = import.meta.env.BASE_URL;
 </Layout>
 
 <style>
-  .support { max-width: 640px; margin: 2rem auto; padding: 0 1.5rem; text-align: center; font-family: var(--font-italic); font-style: italic; font-size: 1.05rem; line-height: 1.6; }
+  .support { max-width: 640px; margin: 2rem auto; padding: 0 1.5rem; text-align: center; font-family: var(--font-italic); font-style: italic; font-size: 0.9rem; line-height: 1.6; color: #34465E; }
   .support p { margin: 0 0 0.6rem; }
+  .support a.jp { color: inherit; }
 
   .secret-link {
     margin-top: 1.75rem;
