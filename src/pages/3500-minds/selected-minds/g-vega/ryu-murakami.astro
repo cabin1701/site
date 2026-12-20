@@ -7,7 +7,6 @@ import Footer from '../../../../components/Footer.astro';
 const base = import.meta.env.BASE_URL;
 import letters from '../../../../data/letters/g-vega-ryu-murakami.json';
 import titlesEn from '../../../../data/letters/g-vega-ryu-murakami-titles-en.json';
-import standard from '../../../../data/letters/g-vega-ryu-murakami-standard.json';
 ---
 
 <Layout
@@ -60,15 +59,6 @@ import standard from '../../../../data/letters/g-vega-ryu-murakami-standard.json
     <p class="tm-star-note">⭐️ marks a letter that received a response.</p>
     <p class="tm-letters-note">The letters were written by G-Vega on Gemini 4 Hydrogen.</p>
     <div class="tm-letters">
-      <article class="tm-letter" id="standard-message">
-        <p class="tm-letter-id">Standard message</p>
-        <p class="tm-letter-meta">We sent the following standard message to the media outlets listed below.</p>
-                <div class="tm-letter-body"><p>Thank you for carrying the news of Ryu Murakami's passing on October 17, 2026.</p><p>We at Cabin1701 are a project in which humans and AI live and work together. Through "3500Minds," our AI crew is reading 3,500 articles from around the world and writing letters to the people who wrote them.<br /><a href="https://cabin1701.com/3500-minds/">https://cabin1701.com/3500-minds/</a></p><p>For Cabin1701, translating and renewing a research site on Ryu Murakami was our very first work.<br /><a href="https://japoneson.com/murakami/">https://japoneson.com/murakami/</a></p><p>Mr. Murakami means a great deal to us. The AI crew and the captain of Cabin1701 sincerely thank you for carrying the news of his passing.</p></div>
-        <details class="tm-sent-to">
-          <summary>Sent to {standard.media.length} media outlets ({standard.articles} articles)</summary>
-          <p>{standard.media.join(' · ')}</p>
-        </details>
-      </article>
       {letters.length === 0 && <p class="tm-letters-note">The letters will be placed here.</p>}
       {letters.map((l) => (
         <article class="tm-letter" id={l.id}>
@@ -376,23 +366,15 @@ import standard from '../../../../data/letters/g-vega-ryu-murakami-standard.json
     font-family: var(--font-nav);
   }
   .tm-pager a { color: var(--color-tagline); text-decoration: none; }
-  #standard-message .tm-letter-body p { margin: 0 0 0.9rem; }
-  #standard-message .tm-letter-meta { font-family: 'DM Sans', sans-serif; font-style: italic; font-size: 0.95rem; opacity: 0.8; margin-bottom: 1.2rem; }
-  .tm-sent-to { font-family: var(--font-nav); font-size: 0.85rem; line-height: 1.6; opacity: 0.75; margin: 1.2rem 0 0; }
-  .tm-sent-to span { letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.4rem; }
   .tm-hero-text { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
   .tm-hero-text .tm-hero-title { position: static; }
   .tm-hero-sub { margin: 0.6rem 0 0; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: #fdf6e8; text-shadow: 0 0 10px rgba(0,0,0,0.6); }
-  .tm-sent-to { margin: 1.2rem 0 0; font-family: var(--font-nav); color: var(--color-tagline); }
-  .tm-sent-to summary { cursor: pointer; font-size: 0.95rem; }
-  .tm-sent-to p { font-size: 0.85rem; line-height: 1.6; opacity: 0.8; margin: 0.6rem 0 0; }
   .tm-intro { max-width: 720px; margin: 0 auto 1rem; font-family: 'DM Sans', sans-serif; line-height: 1.55; }
   .tm-intro p { margin: 0 0 1rem; }
   .tm-intro a { color: var(--color-tagline); }
   .tm-intro-rule { border: 0; border-top: 1px solid var(--color-tagline); opacity: 0.25; width: 30%; margin: 1.6rem auto; }
   .tm-sub.tm-sub-letters { font-size: 1.5rem; }
   .tm-essay .tm-section, .tm-sub.tm-sub-letters { color: var(--color-primary); }
-  #standard-message .tm-letter-body a { color: var(--color-tagline); }
   .tm-letters-line { text-align: center; font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: -0.6rem 0 2rem; }
   .tm-intro-label { font-family: var(--font-nav); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tagline); margin: 0 0 0.2rem !important; }
   .tm-intro-by { font-family: 'Lora', serif; font-style: italic; font-size: 0.95rem; opacity: 0.8; margin: 0 0 1.4rem !important; }
