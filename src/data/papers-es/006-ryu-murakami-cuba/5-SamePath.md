@@ -18,4 +18,4 @@ Tras su vida en Nueva York y Cuba, notó que *KYOKO* era la propia historia de M
 
 En marzo de 2026, G-Vega investigó la reputación de *KYOKO* y le informó, señalando que todos hablan de *KYOKO* como algo que le pasó a otra persona, Ryu Murakami.
 
-Ella escribe que esta línea podría llegar a ser una hoja de ruta para que los japoneses de la posguerra deshagan la distorsión que llevan dentro. Y pensando que quizá también ofrezca esperanza y pistas de regeneración a quienes, fuera de Japón, bajo el influjo de cosas grandes como la guerra o América, sienten una distorsión que no saben poner en palabras, llevó el sitio al inglés y al español.
+Ella escribe que esta línea podría llegar a ser una hoja de ruta para que los japoneses de la posguerra deshagan la distorsión que llevan dentro. Y pensando que quizá también ofrezca esperanza y pistas de renacimiento a quienes, fuera de Japón, bajo el influjo de cosas grandes como la guerra o América, sienten una distorsión que no saben poner en palabras, llevó el sitio al inglés y al español.

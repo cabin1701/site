@@ -18,4 +18,4 @@ After her life in New York and Cuba, she noticed that *KYOKO* was Murakami's own
 
 In March 2026, G-Vega looked into the reputation of *KYOKO* and reported to her, stating that everyone speaks of *KYOKO* as something that happened to another person, Ryu Murakami.
 
-She writes that this line might become a roadmap for postwar Japanese to undo the distortion within themselves. And thinking it might also offer hope and hints of regeneration to people outside Japan who, under the influence of large things such as war and America, feel a distortion they cannot quite put into words, she put the site into English and Spanish.
+She writes that this line might become a roadmap for postwar Japanese to undo the distortion within themselves. And thinking it might also offer hope and hints of rebirth to people outside Japan who, under the influence of large things such as war and America, feel a distortion they cannot quite put into words, she put the site into English and Spanish.
