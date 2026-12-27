@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/pages-md.mjs",
+    "build": "astro build && node scripts/hreflang.mjs && node scripts/pages-md.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
